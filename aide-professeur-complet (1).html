@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aide Professeur — Nouvelle-Calédonie</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --coral:#993C1D;--coral-l:#F5C4B3;--coral-p:#FAECE7;
+  --teal:#0F6E56;--teal-l:#9FE1CB;--teal-p:#E1F5EE;
+  --purple:#534AB7;--purple-l:#CECBF6;--purple-p:#EEEDFE;
+  --amber:#854F0B;--amber-l:#FAC775;--amber-p:#FAEEDA;
+  --blue:#185FA5;--blue-l:#B5D4F4;--blue-p:#E6F1FB;
+  --green:#3B6D11;--green-l:#C0DD97;--green-p:#Brevet3DE;
+  --gray-50:#faf9f7;--gray-100:#f3f1ec;--gray-200:#e8e5de;
+  --gray-300:#d4d0c8;--gray-400:#b4b2a9;--gray-600:#5f5e5a;--gray-800:#2c2c2a;
+  --text:#1a1917;--text-s:#5f5e5a;--text-m:#888780;
+  --border:rgba(44,44,42,0.10);--border-s:rgba(44,44,42,0.20);
+  --radius:10px;--radius-sm:6px;--radius-lg:14px;
+  --shadow:0 1px 4px rgba(0,0,0,0.06),0 4px 16px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 24px rgba(0,0,0,0.10);
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--gray-100);color:var(--text);font-size:14px;line-height:1.6}
+/* ── APP SHELL ── */
+.app{display:flex;height:100vh;overflow:hidden}
+/* SIDEBAR */
+.sidebar{width:230px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;z-index:20}
+.s-logo{padding:18px 16px 14px;border-bottom:1px solid var(--border)}
+.s-logo-t{font-family:'Lora',serif;font-size:16px;font-weight:500;color:var(--text)}
+.s-logo-s{font-size:11px;color:var(--text-m);margin-top:2px}
+.s-nav{flex:1;overflow-y:auto;padding:8px 0}
+.s-sec{padding:12px 16px 3px;font-size:10px;font-weight:500;color:var(--text-m);letter-spacing:.07em;text-transform:uppercase}
+.s-link{display:flex;align-items:center;gap:9px;padding:7px 16px;font-size:13px;color:var(--text-s);cursor:pointer;border-left:2.5px solid transparent;transition:all .14s;user-select:none}
+.s-link:hover{background:var(--gray-50);color:var(--text)}
+.s-link.active{background:var(--coral-p);color:var(--coral);border-left-color:var(--coral);font-weight:500}
+.s-icon{font-size:15px;width:18px;text-align:center}
+.s-foot{padding:12px 16px;border-top:1px solid var(--border)}
+.prof-row{display:flex;align-items:center;gap:9px}
+.prof-av{width:34px;height:34px;border-radius:50%;background:var(--coral-p);border:1.5px solid var(--coral-l);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:var(--coral);flex-shrink:0;overflow:hidden}
+.prof-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.prof-n{font-size:12px;font-weight:500;color:var(--text)}
+.prof-r{font-size:11px;color:var(--text-m)}
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:11px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tb-l{display:flex;flex-direction:column}
+.tb-title{font-family:'Lora',serif;font-size:17px;font-weight:500;color:var(--text)}
+.tb-sub{font-size:11px;color:var(--text-m);margin-top:1px}
+.tb-r{display:flex;align-items:center;gap:7px}
+.btn{padding:7px 13px;font-size:12px;border-radius:var(--radius-sm);cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border-s);background:transparent;color:var(--text-s);transition:all .14s}
+.btn:hover{background:var(--gray-100)}
+.btn-p{background:var(--coral-p);color:var(--coral);border-color:var(--coral-l);font-weight:500}
+.btn-p:hover{background:var(--coral-l)}
+.btn-teal{background:var(--teal-p);color:var(--teal);border-color:var(--teal-l);font-weight:500}
+.btn-purple{background:var(--purple-p);color:var(--purple);border-color:var(--purple-l);font-weight:500}
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+/* PANELS */
+.panel{display:none}.panel.active{display:flex;flex-direction:column;gap:16px}
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.card-t{font-size:12px;font-weight:500;color:var(--text-s);margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+/* TAGS */
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:500}
+.t-pdf{background:var(--coral-p);color:var(--coral)}
+.t-word{background:var(--blue-p);color:var(--blue)}
+.t-image{background:var(--teal-p);color:var(--teal)}
+.t-video{background:var(--purple-p);color:var(--purple)}
+.t-lien{background:var(--green-p);color:var(--green)}
+.t-these{background:var(--amber-p);color:var(--amber)}
+.t-gray{background:var(--gray-200);color:var(--gray-600)}
+.t-coral{background:var(--coral-p);color:var(--coral)}
+.t-teal{background:var(--teal-p);color:var(--teal)}
+.t-purple{background:var(--purple-p);color:var(--purple)}
+.t-blue{background:var(--blue-p);color:var(--blue)}
+.t-green{background:var(--green-p);color:var(--green)}
+.t-amber{background:var(--amber-p);color:var(--amber)}
+/* STAT CARDS */
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px}
+.stat-label{font-size:11px;color:var(--text-m);margin-bottom:4px}
+.stat-val{font-size:24px;font-weight:500;color:var(--text)}
+.stat-sub{font-size:11px;color:var(--text-m);margin-top:3px}
+/* TODO */
+.todo-item{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.todo-item:last-child{border-bottom:none}
+.todo-cb{width:16px;height:16px;border:1.5px solid var(--border-s);border-radius:4px;flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--teal);transition:all .15s}
+.todo-cb.done{background:var(--teal-p);border-color:var(--teal)}
+.todo-txt{font-size:12px;color:var(--text);line-height:1.45}
+.todo-txt.done{text-decoration:line-through;color:var(--text-m)}
+.todo-meta{font-size:11px;color:var(--text-m);margin-top:1px}
+/* PROGRESS BAR */
+.prog-track{height:5px;background:var(--gray-200);border-radius:3px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;border-radius:3px;transition:width .4s}
+/* STUDENT ROW */
+.stu-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.stu-row:last-child{border-bottom:none}
+.stu-row:hover{background:var(--gray-50);margin:0 -4px;padding:8px 4px;border-radius:var(--radius-sm)}
+.stu-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.stu-name{font-size:12px;font-weight:500;color:var(--text)}
+.stu-info{font-size:11px;color:var(--text-m)}
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:420px}
+.chat-hd{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px;flex-shrink:0}
+.chat-av{width:42px;height:42px;border-radius:50%;background:var(--coral-p);border:2px solid var(--coral-l);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden}
+.chat-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.chat-name{font-size:13px;font-weight:500;color:var(--text)}
+.chat-status{font-size:11px;color:#22b573}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.msg{max-width:82%}
+.msg-ai{align-self:flex-start}
+.msg-user{align-self:flex-end}
+.bubble{padding:8px 12px;border-radius:12px;font-size:12px;line-height:1.55}
+.bubble-ai{background:var(--gray-100);color:var(--text);border-radius:4px 12px 12px 12px}
+.bubble-user{background:var(--coral-p);color:var(--gray-800);border-radius:12px 4px 12px 12px}
+.msg-time{font-size:10px;color:var(--text-m);margin-top:2px;padding:0 4px}
+.chat-in{display:flex;gap:7px;margin-top:10px;flex-shrink:0}
+.chat-field{flex:1;padding:8px 12px;font-size:12px;font-family:'DM Sans',sans-serif;border:1px solid var(--border-s);border-radius:var(--radius);background:var(--gray-100);color:var(--text);outline:none;transition:border .14s}
+.chat-field:focus{background:#fff;border-color:var(--coral-l)}
+.chat-send{padding:8px 14px;background:var(--coral-p);color:var(--coral);border:1px solid var(--coral-l);border-radius:var(--radius);font-size:12px;font-weight:500;cursor:pointer;transition:all .14s}
+.chat-send:hover{background:var(--coral-l)}
+/* TYPING */
+.typing-dots span{display:inline-block;width:5px;height:5px;background:var(--coral);border-radius:50%;margin:0 1px;animation:blink 1s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,60%,100%{opacity:.25;transform:scale(.8)}30%{opacity:1;transform:scale(1)}}
+/* DROP ZONE */
+.drop-zone{border:2px dashed var(--gray-300);border-radius:var(--radius-lg);padding:26px 20px;text-align:center;background:#fff;cursor:pointer;transition:all .2s;position:relative}
+.drop-zone.over{border-color:var(--coral);background:var(--coral-p);transform:scale(1.003)}
+.drop-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* CALENDAR */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-hd{font-size:10px;font-weight:500;color:var(--text-m);text-align:center;padding:3px}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-m);border-radius:var(--radius-sm);cursor:pointer;position:relative;transition:all .12s}
+.cal-day:hover{background:var(--gray-100)}
+.cal-day.today{background:var(--coral-p);color:var(--coral);font-weight:500}
+.cal-day.has-ev::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--coral)}
+/* COMPETENCE */
+.comp-item{padding:9px 0;border-bottom:1px solid var(--border)}
+.comp-item:last-child{border-bottom:none}
+.comp-label{font-size:12px;font-weight:500;color:var(--text);margin-bottom:5px}
+.comp-score{font-size:11px;color:var(--text-m);text-align:right;margin-top:2px}
+/* RESOURCE CARD */
+.r-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;cursor:pointer;transition:all .16s;position:relative;overflow:hidden}
+.r-card:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.r-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.r-card.type-pdf::before{background:var(--coral)}
+.r-card.type-word::before{background:var(--blue)}
+.r-card.type-image::before{background:var(--teal)}
+.r-card.type-video::before{background:var(--purple)}
+.r-card.type-lien::before{background:var(--green)}
+.r-card.type-these::before{background:var(--amber)}
+.r-thumb{width:40px;height:40px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px}
+.r-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r-meta{font-size:11px;color:var(--text-m);margin-bottom:7px}
+.r-acts{position:absolute;bottom:8px;right:8px;gap:4px;display:none}
+.r-card:hover .r-acts{display:flex}
+.act-btn{padding:3px 8px;font-size:11px;border-radius:var(--radius-sm);border:1px solid var(--border-s);background:#fff;color:var(--text-s);cursor:pointer}
+/* FORM */
+.f-label{font-size:12px;font-weight:500;color:var(--text-s);margin-bottom:4px;display:block}
+.f-input,.f-select,.f-textarea{width:100%;padding:8px 11px;font-size:13px;font-family:'DM Sans',sans-serif;border:1px solid var(--border-s);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--text);outline:none;transition:border .14s}
+.f-input:focus,.f-textarea:focus{background:#fff;border-color:var(--coral-l)}
+.f-textarea{resize:vertical;min-height:75px;line-height:1.55}
+.f-select{appearance:none;cursor:pointer}
+.f-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+/* UPLOAD PROGRESS */
+.up-prog{background:#fff;border:1px solid var(--coral-l);border-radius:var(--radius);padding:11px 14px;display:flex;align-items:center;gap:11px}
+.up-track{flex:1;height:4px;background:var(--gray-200);border-radius:2px;overflow:hidden}
+.up-fill{height:100%;background:var(--coral);border-radius:2px;transition:width .25s}
+.up-pct{font-size:12px;color:var(--coral);font-weight:500;white-space:nowrap}
+/* ANALYZE */
+.an-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.an-hd{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.an-title{font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--text)}
+.an-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.an-acts{display:flex;gap:7px;flex-wrap:wrap}
+.an-btn{padding:6px 12px;font-size:12px;font-weight:500;border-radius:var(--radius-sm);cursor:pointer;border:1px solid;font-family:'DM Sans',sans-serif;transition:all .14s}
+.an-resp{padding:13px;background:var(--gray-100);border-radius:var(--radius);font-size:13px;line-height:1.7;color:var(--text)}
+/* EXPORT */
+.ex-opt{padding:13px 10px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;text-align:center;transition:all .14s}
+.ex-opt:hover{border-color:var(--border-s);background:var(--gray-100);transform:translateY(-1px)}
+.ex-icon{font-size:22px;margin-bottom:6px}
+.ex-name{font-size:12px;font-weight:500;color:var(--text)}
+.ex-desc{font-size:10px;color:var(--text-m);margin-top:2px}
+/* CONSEIL TABLE */
+.c-table{width:100%;font-size:12px;border-collapse:collapse}
+.c-table th{text-align:left;font-weight:500;color:var(--text-s);padding:6px 8px;border-bottom:1px solid var(--border);font-size:11px}
+.c-table td{padding:7px 8px;border-bottom:1px solid var(--border);color:var(--text)}
+.c-table tr:last-child td{border-bottom:none}
+.c-table tr:hover td{background:var(--gray-50)}
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--gray-800);color:#fff;padding:11px 16px;border-radius:var(--radius);font-size:13px;z-index:300;opacity:0;transform:translateY(8px);transition:all .28s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+/* MODAL */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+.modal-ov.open{display:flex}
+.modal{background:#fff;border-radius:var(--radius-lg);padding:22px;max-width:520px;width:92%;box-shadow:var(--shadow-md);max-height:85vh;overflow-y:auto}
+.modal-t{font-family:'Lora',serif;font-size:17px;font-weight:500;margin-bottom:14px;color:var(--text)}
+.modal-x{float:right;cursor:pointer;font-size:19px;color:var(--text-m);line-height:1}
+/* SEMAINIER */
+.sem-row{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:var(--radius);margin-bottom:5px}
+.sem-day{font-size:11px;font-weight:500;width:26px;flex-shrink:0}
+/* PHOTO UPLOAD */
+.photo-zone{width:80px;height:80px;border-radius:50%;border:2px dashed var(--border-s);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:28px;overflow:hidden;position:relative;background:var(--gray-100);flex-shrink:0}
+.photo-zone img{width:100%;height:100%;object-fit:cover}
+.photo-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* FILTER CHIPS */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--text-s);transition:all .14s;white-space:nowrap}
+.chip:hover{background:var(--gray-100)}
+.chip.ac{border-color:transparent}
+.c-tous.ac{background:var(--gray-800);color:#fff}
+.c-pdf.ac{background:var(--coral-p);color:var(--coral);border-color:var(--coral-l)}
+.c-word.ac{background:var(--blue-p);color:var(--blue);border-color:var(--blue-l)}
+.c-image.ac{background:var(--teal-p);color:var(--teal);border-color:var(--teal-l)}
+.c-video.ac{background:var(--purple-p);color:var(--purple);border-color:var(--purple-l)}
+.c-lien.ac{background:var(--green-p);color:var(--green);border-color:var(--green-l)}
+.c-these.ac{background:var(--amber-p);color:var(--amber);border-color:var(--amber-l)}
+/* TOOL BTN */
+.tool-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 8px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);cursor:pointer;font-size:11px;color:var(--text-s);text-align:center;transition:all .14s}
+.tool-btn:hover{background:var(--gray-100);color:var(--text);transform:translateY(-1px)}
+.tool-btn .ti{font-size:22px}
+/* EVENT ITEM */
+.ev-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.ev-item:last-child{border-bottom:none}
+.ev-name{font-size:12px;font-weight:500;color:var(--text)}
+.ev-date{font-size:11px;color:var(--text-m);margin-top:1px}
+/* PROFIL ÉLÈVE */
+.sol-item{font-size:11px;padding:5px 9px;border-radius:var(--radius-sm);margin-bottom:5px}
+/* SEARCH */
+.search-wrap{position:relative}
+.search-wrap input{width:100%;padding:9px 14px 9px 34px;font-size:13px;font-family:'DM Sans',sans-serif;border:1px solid var(--border-s);border-radius:var(--radius);background:#fff;color:var(--text);outline:none;transition:border .14s}
+.search-wrap input:focus{border-color:var(--coral-l)}
+.search-ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--text-m)}
+/* RÉFLEXIVITÉ AUDIO */
+.audio-btn{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--border-s);border-radius:var(--radius);cursor:pointer;background:#fff;transition:all .14s;font-size:12px;color:var(--text-s)}
+.audio-btn:hover{background:var(--gray-100)}
+.audio-btn.recording{background:var(--coral-p);color:var(--coral);border-color:var(--coral-l)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══════════ SIDEBAR ══════════ -->
+<div class="sidebar">
+  <div class="s-logo">
+    <div class="s-logo-t">Aide Professeur</div>
+    <div class="s-logo-s">Nouvelle-Calédonie · Lettres</div>
+  </div>
+  <nav class="s-nav">
+    <div class="s-sec">Accueil</div>
+    <div class="s-link active" onclick="go('dashboard',this)"><span class="s-icon">⊞</span>Tableau de bord</div>
+    <div class="s-sec">Ressources</div>
+    <div class="s-link" onclick="go('biblio',this)"><span class="s-icon">📚</span>Bibliothèque</div>
+    <div class="s-sec">Pédagogie</div>
+    <div class="s-link" onclick="go('moi2',this)"><span class="s-icon">👩‍🏫</span>Mon moi 2.0</div>
+    <div class="s-link" onclick="go('sequences',this)"><span class="s-icon">📋</span>Séquences & Séances</div>
+    <div class="s-link" onclick="go('fiches',this)"><span class="s-icon">📄</span>Créateur de fiches</div>
+    <div class="s-link" onclick="go('suivi',this)"><span class="s-icon">👥</span>Suivi élèves & classes</div>
+    <div class="s-sec">Organisation</div>
+    <div class="s-link" onclick="go('calendrier',this)"><span class="s-icon">📅</span>Calendrier NC</div>
+    <div class="s-sec">Réflexivité</div>
+    <div class="s-link" onclick="go('pratique',this)"><span class="s-icon">🔍</span>Ma pratique</div>
+    <div class="s-link" onclick="go('conseil',this)"><span class="s-icon">🎓</span>Conseil de classe</div>
+  </nav>
+  <div class="s-foot">
+    <div class="prof-row">
+      <div class="prof-av" id="sidebar-avatar">📷</div>
+      <div>
+        <div class="prof-n" id="sidebar-name">Mon espace</div>
+        <div class="prof-r" id="sidebar-role">Professeure · Lettres</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="main">
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="tb-title" id="tb-title">Tableau de bord</div>
+      <div class="tb-sub" id="tb-sub">Bienvenue — Semaine du 18 mars 2026</div>
+    </div>
+    <div class="tb-r" id="tb-actions">
+      <button class="btn btn-p" onclick="go('moi2',document.querySelector('[onclick*=moi2]'))">👩‍🏫 Mon moi 2.0</button>
+      <button class="btn btn-p" onclick="go('biblio',document.querySelector('[onclick*=biblio]'))">+ Ajouter</button>
+    </div>
+  </div>
+  <div class="content" id="content-area">
+
+  <!-- ════════ DASHBOARD ════════ -->
+  <div class="panel active" id="panel-dashboard">
+    <div class="grid4">
+      <div class="stat-card"><div class="stat-label">Classes</div><div class="stat-val" id="dash-classes">0</div><div class="stat-sub" id="dash-eleves-sub">Aucun élève</div></div>
+      <div class="stat-card"><div class="stat-label">Tâches en cours</div><div class="stat-val" id="dash-seances">0</div><div class="stat-sub">À faire</div></div>
+      <div class="stat-card"><div class="stat-label">Ressources</div><div class="stat-val" id="dash-ressources">0</div><div class="stat-sub" id="dash-ressources-sub">Bibliothèque vide</div></div>
+      <div class="stat-card"><div class="stat-label">Référentiel métier</div><div class="stat-val" id="dash-refentiel">—</div><div class="stat-sub">À compléter</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t">À faire</div>
+        <div id="todo-list-dash" style="display:flex;flex-direction:column"></div>
+        <div id="todo-empty-dash" style="text-align:center;padding:18px;color:var(--text-m);font-size:12px">
+          <div style="font-size:22px;margin-bottom:5px">📝</div>Aucune tâche pour l'instant
+        </div>
+        <div style="display:flex;gap:7px;margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
+          <input class="f-input" id="todo-new-input" placeholder="Ajouter une tâche..." style="flex:1;font-size:12px;padding:6px 10px" onkeydown="if(event.key==='Enter')addTodoDash()">
+          <button class="btn btn-p" onclick="addTodoDash()" style="padding:6px 12px;font-size:12px">+</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-t">Prochains événements — Calendrier NC</div>
+        <div id="dash-events-list">
+          <div style="text-align:center;padding:20px;color:var(--text-m);font-size:12px">
+            <div style="font-size:22px;margin-bottom:5px">📅</div>Aucun événement — ajoutez-en dans le calendrier
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Accès rapide</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px">
+        <div class="tool-btn" onclick="go('moi2',document.querySelector('[onclick*=moi2]'))"><span class="ti">👩‍🏫</span>Mon moi 2.0</div>
+        <div class="tool-btn" onclick="go('sequences',document.querySelector('[onclick*=sequences]'))"><span class="ti">📋</span>Séquence</div>
+        <div class="tool-btn" onclick="go('fiches',document.querySelector('[onclick*=fiches]'))"><span class="ti">📄</span>Fiches</div>
+        <div class="tool-btn" onclick="go('biblio',document.querySelector('[onclick*=biblio]'))"><span class="ti">📚</span>Bibliothèque</div>
+        <div class="tool-btn" onclick="go('suivi',document.querySelector('[onclick*=suivi]'))"><span class="ti">👥</span>Suivi élèves</div>
+        <div class="tool-btn" onclick="go('pratique',document.querySelector('[onclick*=pratique]'))"><span class="ti">🔍</span>Ma pratique</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ BIBLIOTHÈQUE ════════ -->
+  <div class="panel" id="panel-biblio">
+    <div style="display:flex;gap:8px">
+      <div class="search-wrap" style="flex:1"><span class="search-ic">🔍</span><input type="text" id="bib-search" placeholder="Rechercher..." oninput="renderBib()"></div>
+      <button class="btn btn-p" onclick="document.getElementById('file-main').click()">+ Ajouter</button>
+      <input type="file" id="file-main" multiple style="display:none" onchange="handleFiles(this.files)">
+      <button class="btn" onclick="openModal('link-modal')">🔗 Lien</button>
+    </div>
+    <div class="chips">
+      <span class="chip c-tous ac" onclick="setBibFilter('tous',this)">Tout</span>
+      <span class="chip c-pdf" onclick="setBibFilter('pdf',this)">📄 PDF</span>
+      <span class="chip c-word" onclick="setBibFilter('word',this)">📝 Word</span>
+      <span class="chip c-image" onclick="setBibFilter('image',this)">🖼 Image</span>
+      <span class="chip c-video" onclick="setBibFilter('video',this)">🎬 Vidéo</span>
+      <span class="chip c-lien" onclick="setBibFilter('lien',this)">🔗 Lien</span>
+      <span class="chip c-these" onclick="setBibFilter('these',this)">📖 Thèse</span>
+    </div>
+    <div class="drop-zone" id="dz" ondragover="dzOver(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event)">
+      <input type="file" multiple onchange="handleFiles(this.files)">
+      <div style="font-size:28px;margin-bottom:8px">⬆</div>
+      <div style="font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--text);margin-bottom:5px">Glissez vos ressources ici</div>
+      <div style="font-size:12px;color:var(--text-m);margin-bottom:12px">PDF · Word · Images · Vidéos · Thèses — ou cliquez</div>
+      <div style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap">
+        <span class="tag t-pdf">PDF</span><span class="tag t-word">Word</span><span class="tag t-image">Image</span>
+        <span class="tag t-video">Vidéo</span><span class="tag t-these">Thèse</span><span class="tag t-lien">Lien</span>
+      </div>
+    </div>
+    <div id="up-prog" style="display:none" class="up-prog">
+      <span style="font-size:16px">📤</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:4px" id="up-name">...</div><div class="up-track"><div class="up-fill" id="up-fill" style="width:0%"></div></div></div>
+      <span class="up-pct" id="up-pct">0%</span>
+    </div>
+    <!-- AI ANALYZE -->
+    <div class="an-panel">
+      <div class="an-hd">
+        <span class="an-title">✨ Analyser & convertir avec mon assistante</span>
+        <button style="border:none;background:none;cursor:pointer;font-size:17px;color:var(--text-m)" onclick="this.closest('.an-panel').querySelector('.an-body').style.display=this.closest('.an-panel').querySelector('.an-body').style.display==='none'?'flex':'none'">−</button>
+      </div>
+      <div class="an-body" style="display:flex;flex-direction:column;gap:10px;padding:14px 16px">
+        <div><label class="f-label">Texte ou extrait à analyser</label><textarea class="f-textarea" id="an-input" placeholder="Collez un texte, un extrait de document, ou sélectionnez une ressource ci-dessous..."></textarea></div>
+        <div class="an-acts">
+          <button class="an-btn" style="background:var(--coral-p);color:var(--coral);border-color:var(--coral-l)" onclick="analyzeAI('résume ce texte pour un usage en classe de collège, de façon claire et structurée avec des titres')">📋 Résumer</button>
+          <button class="an-btn" style="background:var(--purple-p);color:var(--purple);border-color:var(--purple-l)" onclick="analyzeAI('crée une carte mentale structurée de ce contenu avec idées principales et secondaires, au format texte indenté')">🗺 Carte mentale</button>
+          <button class="an-btn" style="background:var(--blue-p);color:var(--blue);border-color:var(--blue-l)" onclick="analyzeAI('transforme en plan de diaporama structuré : titre de la séance, objectifs, diapos numérotées avec titres et points clés')">📊 Diaporama</button>
+          <button class="an-btn" style="background:var(--teal-p);color:var(--teal);border-color:var(--teal-l)" onclick="analyzeAI('extrais les notions clés, définitions et références bibliographiques pour un cours de français')">🔑 Notions clés</button>
+          <button class="an-btn" style="background:var(--green-p);color:var(--green);border-color:var(--green-l)" onclick="analyzeAI('propose des pistes pédagogiques concrètes pour exploiter ce contenu en classe de français au collège en Nouvelle-Calédonie')">💡 Pistes pédago</button>
+          <button class="an-btn" style="background:var(--amber-p);color:var(--amber);border-color:var(--amber-l)" onclick="analyzeAI('génère 5 questions de compréhension et 3 questions d\\'analyse littéraire adaptées au collège')">❓ Questions élèves</button>
+        </div>
+        <div id="an-resp" style="display:none" class="an-resp">
+          <div style="font-size:11px;font-weight:500;margin-bottom:7px" id="an-resp-hd"><span class="typing-dots"><span></span><span></span><span></span></span><span style="margin-left:5px;color:var(--text-m)">En cours...</span></div>
+          <div id="an-resp-txt" style="font-size:13px;line-height:1.7;color:var(--text)"></div>
+          <div id="an-resp-acts" style="display:none;gap:7px;margin-top:10px;flex-wrap:wrap">
+            <button class="btn btn-p" onclick="copyAn()">📋 Copier</button>
+            <button class="btn" onclick="saveAnToLib()">💾 Sauvegarder</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- RESOURCES GRID -->
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:500;color:var(--text)">Mes ressources <span id="bib-count" style="font-size:12px;color:var(--text-m)"></span></div>
+        <select class="f-select" style="width:auto;font-size:12px;padding:5px 10px" onchange="bibSort=this.value;renderBib()">
+          <option value="recent">Plus récents</option><option value="name">Alphabétique</option><option value="type">Par type</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:11px" id="bib-grid"></div>
+      <div id="bib-empty" style="display:none;text-align:center;padding:36px;color:var(--text-m)"><div style="font-size:32px;margin-bottom:10px">📭</div><div>Aucune ressource trouvée</div></div>
+    </div>
+    <!-- EXPORT -->
+    <div class="card">
+      <div class="card-t">Convertir & exporter</div>
+      <div class="grid3" style="margin-top:8px">
+        <div class="ex-opt" onclick="analyzeAI('crée un document Word structuré avec titre, sommaire et sections basé sur ce contenu');document.querySelector('.an-body').style.display='flex'"><div class="ex-icon">📝</div><div class="ex-name">Document Word</div><div class="ex-desc">Synthèse exportable</div></div>
+        <div class="ex-opt" onclick="analyzeAI('crée une carte mentale structurée de ce contenu avec idées principales et secondaires, au format texte indenté');document.querySelector('.an-body').style.display='flex'"><div class="ex-icon">🗺</div><div class="ex-name">Carte mentale</div><div class="ex-desc">Structure hiérarchique</div></div>
+        <div class="ex-opt" onclick="analyzeAI('transforme en plan de diaporama structuré : titre, objectifs, diapos numérotées');document.querySelector('.an-body').style.display='flex'"><div class="ex-icon">📊</div><div class="ex-name">Diaporama</div><div class="ex-desc">Plan de présentation</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ MON MOI 2.0 ════════ -->
+  <div class="panel" id="panel-moi2">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t">Personnaliser mon assistante</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+          <div class="photo-zone" id="photo-zone" title="Cliquez pour ajouter votre photo">
+            <span id="photo-placeholder">📷</span>
+            <input type="file" accept="image/*" onchange="loadPhoto(this)">
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px">Votre photo</div>
+            <div style="font-size:12px;color:var(--text-m)">Votre assistante vous ressemblera dans la conversation. Glissez ou cliquez pour charger.</div>
+          </div>
+        </div>
+        <div class="f-row"><label class="f-label">Votre prénom</label><input class="f-input" id="prof-prenom" placeholder="Votre prénom" oninput="updateProfName()"></div>
+        <div class="f-row"><label class="f-label">Votre spécialité</label><input class="f-input" value="Français — Collège, Nouvelle-Calédonie"></div>
+        <div class="f-row"><label class="f-label">Style de discussion préféré</label>
+          <select class="f-select">
+            <option>Collègue enseignante — spontanée et franche</option>
+            <option>Mentore bienveillante</option>
+            <option>Partenaire de réflexion</option>
+          </select>
+        </div>
+        <button class="btn btn-p" style="width:100%;margin-top:4px" onclick="showToast('Profil mis à jour !')">Enregistrer le profil</button>
+      </div>
+      <div class="card">
+        <div class="chat-wrap">
+          <div class="chat-hd">
+            <div class="chat-av" id="chat-avatar">👩‍🏫</div>
+            <div>
+              <div class="chat-name" id="chat-av-name">Mon moi 2.0 — Professeure certifiée de Lettres</div>
+              <div class="chat-status">En ligne · Discussion spontanée entre profs</div>
+            </div>
+          </div>
+          <div class="msgs" id="msgs-moi2">
+            <div class="msg msg-ai"><div class="bubble bubble-ai">Bonjour ! Je suis ton moi 2.0 — ta collègue disponible à tout moment. Qu'est-ce qui te préoccupe aujourd'hui ? On peut parler d'une classe, d'une séquence, d'un élève ou juste échanger librement.</div><div class="msg-time">08h42</div></div>
+          </div>
+          <div class="chat-in">
+            <input class="chat-field" id="chat-field-moi2" placeholder="Parle-moi d'une classe, d'une idée, d'un problème..." onkeydown="if(event.key==='Enter')sendChat('moi2')">
+            <button class="chat-send" onclick="sendChat('moi2')">Envoyer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Sujets de discussion rapides</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:4px">
+        <button class="btn" onclick="quickChat('moi2','J\'ai du mal à motiver mes secondes sur Zola. Des idées ?')">🎯 Motiver les secondes</button>
+        <button class="btn" onclick="quickChat('moi2','Comment différencier pour un élève DYS en cours de littérature ?')">🧩 Différenciation DYS</button>
+        <button class="btn" onclick="quickChat('moi2','J\'ai un conseil de classe difficile demain, comment me préparer ?')">🎓 Préparer un conseil</button>
+        <button class="btn" onclick="quickChat('moi2','Je veux créer une séquence sur l\'argumentation pour mes premières. Comment commencer ?')">📋 Idée de séquence</button>
+        <button class="btn" onclick="quickChat('moi2','J\'ai un doute sur ma pratique cette semaine. Peux-tu m\'aider à y voir plus clair ?')">🔍 Réflexivité rapide</button>
+        <button class="btn" onclick="quickChat('moi2','Quelles ressources pédagogiques tu me conseilles pour la poésie contemporaine ?')">📚 Ressources poésie</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SÉQUENCES ════════ -->
+  <div class="panel" id="panel-sequences">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t">Générer une nouvelle séquence</div>
+        <div class="f-row"><label class="f-label">Idée, œuvre ou notion</label><input class="f-input" id="seq-idea" placeholder="ex : Germinal, argumentation, poésie de la résistance..."></div>
+        <div class="f-row"><label class="f-label">Classe cible</label>
+          <select class="f-select" id="seq-classe">
+            <option>6ème A</option><option>6ème B</option><option>5ème A</option><option>5ème B</option><option>4ème A</option><option>4ème B</option><option>3ème A</option><option>3ème B</option>
+          </select>
+        </div>
+        <div class="f-row"><label class="f-label">Profil de classe</label>
+          <select class="f-select" id="seq-profil">
+            <option>Hétérogène avec besoins spécifiques</option>
+            <option>Classe dynamique et participative</option>
+            <option>Classe fragile en lecture</option>
+            <option>Classe homogène et engagée</option>
+          </select>
+        </div>
+        <div class="f-row"><label class="f-label">Durée</label>
+          <select class="f-select" id="seq-duree">
+            <option>4 séances</option><option>6 séances</option><option>8 séances</option><option>10 séances</option>
+          </select>
+        </div>
+        <button class="btn btn-p" style="width:100%" onclick="genSequence()">✨ Générer la séquence + to-do list</button>
+      </div>
+      <div class="card">
+        <div class="card-t" style="margin-bottom:10px">Séquence générée — <span id="seq-active-label">aucune encore</span></div>
+        <div id="seq-todo">
+          <div style="text-align:center;padding:24px;color:var(--text-m);font-size:12px">
+            <div style="font-size:28px;margin-bottom:8px">📋</div>
+            Renseignez une idée et une classe à gauche,<br>puis cliquez sur "Générer".
+          </div>
+        </div>
+        <div id="seq-gen-resp" style="display:none;margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Séquences générées</div>
+      <div id="seq-history" style="margin-top:8px">
+        <div style="text-align:center;padding:20px;color:var(--text-m);font-size:12px">
+          <div style="font-size:22px;margin-bottom:5px">📂</div>Vos séquences apparaîtront ici
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ FICHES ════════ -->
+  <div class="panel" id="panel-fiches">
+    <div class="grid3">
+      <div class="r-card" style="cursor:pointer" onclick="openFicheModal('diaporama')"><div class="r-thumb" style="background:var(--blue-p)">📊</div><div class="r-name">Diaporama</div><div class="r-meta">À partir d'une idée ou d'un document</div></div>
+      <div class="r-card" style="cursor:pointer" onclick="openFicheModal('standard')"><div class="r-thumb" style="background:var(--teal-p)">📝</div><div class="r-name">Fiche élève standard</div><div class="r-meta">Classe entière, niveau homogène</div></div>
+      <div class="r-card" style="cursor:pointer" onclick="openFicheModal('adaptee')"><div class="r-thumb" style="background:var(--coral-p)">🎯</div><div class="r-name">Fiche élève adaptée</div><div class="r-meta">DYS, TDAH, précoce, allophone...</div></div>
+      <div class="r-card" style="cursor:pointer" onclick="openFicheModal('prof')"><div class="r-thumb" style="background:var(--purple-p)">👩‍🏫</div><div class="r-name">Fiche professeur</div><div class="r-meta">Recherches + points clés du cours</div></div>
+      <div class="r-card" style="cursor:pointer" onclick="openFicheModal('carte')"><div class="r-thumb" style="background:var(--amber-p)">🗺</div><div class="r-name">Carte mentale</div><div class="r-meta">Depuis un texte ou une idée</div></div>
+      <div class="r-card" style="cursor:pointer" onclick="openFicheModal('schema')"><div class="r-thumb" style="background:var(--green-p)">🔗</div><div class="r-name">Schéma</div><div class="r-meta">Relations conceptuelles</div></div>
+    </div>
+    <div class="card" id="fiche-gen-panel" style="display:none">
+      <div id="fiche-gen-title" class="card-t" style="margin-bottom:10px"></div>
+      <div class="f-row"><label class="f-label">Sujet / Notion / Œuvre</label><input class="f-input" id="fiche-sujet" placeholder="ex : Le naturalisme dans Germinal"></div>
+      <div class="f-row"><label class="f-label">Niveau / Classe</label>
+        <select class="f-select" id="fiche-niveau"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option></select>
+      </div>
+      <div class="f-row" id="fiche-profil-row"><label class="f-label">Profil élève</label>
+        <select class="f-select" id="fiche-profil"><option>Standard</option><option>DYS (dyslexie)</option><option>TDAH</option><option>Précoce (EIP)</option><option>Allophone</option></select>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-p" onclick="genFiche()">✨ Générer</button>
+        <button class="btn" onclick="document.getElementById('fiche-gen-panel').style.display='none'">Annuler</button>
+      </div>
+      <div id="fiche-resp" style="display:none;margin-top:12px" class="an-resp">
+        <div style="font-size:11px;font-weight:500;margin-bottom:7px" id="fiche-resp-hd"></div>
+        <div id="fiche-resp-txt"></div>
+        <div style="display:flex;gap:7px;margin-top:10px"><button class="btn btn-p" onclick="copyFiche()">📋 Copier</button><button class="btn" onclick="saveAnToLib()">💾 Sauvegarder</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Fiches générées</div>
+      <div id="fiches-history" style="margin-top:6px">
+        <div style="text-align:center;padding:20px;color:var(--text-m);font-size:12px">
+          <div style="font-size:22px;margin-bottom:5px">📄</div>Vos fiches générées apparaîtront ici
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ SUIVI ÉLÈVES ════════ -->
+  <div class="panel" id="panel-suivi">
+
+    <!-- VUE 1 : CLASSES -->
+    <div id="suivi-vue-classes">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:500;color:var(--text)">Mes classes <span id="nb-classes" style="font-size:12px;color:var(--text-m)"></span></div>
+        <button class="btn btn-p" onclick="openModal('cls-modal')">+ Nouvelle classe</button>
+      </div>
+      <div id="classes-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px"></div>
+      <div id="classes-empty" style="display:none;text-align:center;padding:40px;color:var(--text-m)">
+        <div style="font-size:36px;margin-bottom:10px">🏫</div>
+        <div style="font-size:14px;color:var(--text-s);margin-bottom:4px">Aucune classe encore</div>
+        <div style="font-size:12px">Cliquez sur "+ Nouvelle classe" pour commencer</div>
+      </div>
+    </div>
+
+    <!-- VUE 2 : ÉLÈVES D'UNE CLASSE -->
+    <div id="suivi-vue-eleves" style="display:none;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="retourClasses()" style="padding:6px 11px">← Classes</button>
+        <div>
+          <div style="font-size:15px;font-weight:500;color:var(--text)" id="eleves-classe-titre"></div>
+          <div style="font-size:11px;color:var(--text-m)" id="eleves-classe-sub"></div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn" onclick="openModal('stu-modal')">+ Ajouter un élève</button>
+          <button class="btn btn-teal" onclick="genAnalyseClasse()">✨ Analyser la classe</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card" style="padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+            <div class="card-t" style="margin:0">Élèves <span id="nb-eleves" style="color:var(--text-m);font-weight:400"></span></div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <span class="chip c-tous ac" style="font-size:11px;padding:3px 9px" onclick="filterEleves('tous',this)">Tous</span>
+              <span class="chip" style="font-size:11px;padding:3px 9px" onclick="filterEleves('besoins',this)">Besoins spéc.</span>
+              <span class="chip" style="font-size:11px;padding:3px 9px" onclick="filterEleves('excellent',this)">Excellents</span>
+            </div>
+          </div>
+          <div id="stu-list-v2" style="display:flex;flex-direction:column;gap:2px;max-height:420px;overflow-y:auto;padding-right:2px"></div>
+          <div id="stu-list-empty" style="display:none;text-align:center;padding:24px;color:var(--text-m);font-size:12px">
+            <div style="font-size:24px;margin-bottom:6px">👥</div>Aucun élève — cliquez "Ajouter un élève"
+          </div>
+        </div>
+        <div class="card" id="stu-detail-v2" style="padding:14px;overflow-y:auto;max-height:460px">
+          <div style="text-align:center;padding:30px 16px;color:var(--text-m)">
+            <div style="font-size:32px;margin-bottom:8px">👆</div>
+            <div style="font-size:13px;color:var(--text-s)">Sélectionnez un élève</div>
+            <div style="font-size:12px;margin-top:3px">pour voir sa fiche et générer des ressources</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="suivi-classe-ia" style="display:none">
+        <div class="card-t">✨ Analyse de la classe — Mon moi 2.0</div>
+        <div id="suivi-classe-ia-txt" style="font-size:13px;line-height:1.75;color:var(--text);margin-top:6px"></div>
+      </div>
+    </div>
+
+    <!-- VUE 3 : FICHE ÉLÈVE COMPLÈTE -->
+    <div id="suivi-vue-fiche" style="display:none;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn" onclick="retourEleves()" style="padding:6px 11px">← Élèves</button>
+        <div>
+          <div style="font-size:15px;font-weight:500;color:var(--text)" id="fiche-stu-nom"></div>
+          <div style="font-size:11px;color:var(--text-m)" id="fiche-stu-classe"></div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn" onclick="openEditStuModal()">✏ Modifier profil</button>
+          <button class="btn btn-p" onclick="genPourEleve('fiche_seance')">✨ Fiche de séance</button>
+          <button class="btn btn-teal" onclick="genPourEleve('adaptations')">🎯 Adaptations</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-t" style="margin-bottom:12px">Profil de l'élève</div>
+          <div id="fiche-profil-display"></div>
+        </div>
+        <div class="card">
+          <div class="card-t" style="margin-bottom:10px">Suivi & observations</div>
+          <div class="f-row">
+            <label class="f-label">Ajouter une observation</label>
+            <textarea class="f-textarea" id="new-obs-input" style="min-height:58px" placeholder="Comportement, résultat, incident, progrès observé..."></textarea>
+          </div>
+          <button class="btn btn-p" style="margin-bottom:10px" onclick="addObs()">+ Ajouter</button>
+          <div id="obs-list" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-t" style="margin-bottom:10px">Générer pour cet élève</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+          <div class="tool-btn" onclick="genPourEleve('fiche_seance')"><span class="ti">📄</span>Fiche séance adaptée</div>
+          <div class="tool-btn" onclick="genPourEleve('adaptations')"><span class="ti">🎯</span>Liste d'adaptations</div>
+          <div class="tool-btn" onclick="genPourEleve('exercices')"><span class="ti">✏</span>Exercices différenciés</div>
+          <div class="tool-btn" onclick="genPourEleve('evaluation')"><span class="ti">📊</span>Évaluation adaptée</div>
+          <div class="tool-btn" onclick="genPourEleve('carte_mentale')"><span class="ti">🗺</span>Carte mentale simplifiée</div>
+          <div class="tool-btn" onclick="genPourEleve('conseil')"><span class="ti">🎓</span>Appréciation conseil</div>
+          <div class="tool-btn" onclick="chatSurEleve()"><span class="ti">👩‍🏫</span>En parler à mon moi 2.0</div>
+          <div class="tool-btn" onclick="genPourEleve('bilan_periode')"><span class="ti">📋</span>Bilan de période</div>
+        </div>
+      </div>
+      <div class="card" id="fiche-ia-zone" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="card-t" style="margin:0" id="fiche-ia-titre">✨ Génération</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-p" onclick="copyFicheIA()">📋 Copier</button>
+            <button class="btn" onclick="saveFicheIA()">💾 Sauvegarder</button>
+          </div>
+        </div>
+        <div id="fiche-ia-txt" style="font-size:13px;line-height:1.75;color:var(--text)"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════ CALENDRIER ════════ -->
+  <div class="panel" id="panel-calendrier">
+    <div class="grid2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-family:'Lora',serif;font-size:14px;font-weight:500">Mars 2026 — Calendrier NC</div>
+          <div style="display:flex;gap:4px"><button class="btn" style="padding:5px 9px">‹</button><button class="btn" style="padding:5px 9px">›</button></div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-hd">Lu</div><div class="cal-hd">Ma</div><div class="cal-hd">Me</div><div class="cal-hd">Je</div><div class="cal-hd">Ve</div><div class="cal-hd">Sa</div><div class="cal-hd">Di</div>
+          <div></div><div></div><div></div><div></div><div></div><div class="cal-day">1</div><div class="cal-day">2</div>
+          <div class="cal-day">3</div><div class="cal-day has-ev">4</div><div class="cal-day">5</div><div class="cal-day has-ev">6</div><div class="cal-day">7</div><div class="cal-day">8</div><div class="cal-day">9</div>
+          <div class="cal-day">10</div><div class="cal-day has-ev">11</div><div class="cal-day">12</div><div class="cal-day">13</div><div class="cal-day">14</div><div class="cal-day">15</div><div class="cal-day">16</div>
+          <div class="cal-day">17</div><div class="cal-day today">18</div><div class="cal-day has-ev">19</div><div class="cal-day">20</div><div class="cal-day has-ev">21</div><div class="cal-day">22</div><div class="cal-day">23</div>
+          <div class="cal-day">24</div><div class="cal-day">25</div><div class="cal-day">26</div><div class="cal-day">27</div><div class="cal-day">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
+          <div class="cal-day">31</div>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+          <div style="font-size:11px;font-weight:500;color:var(--text-m);margin-bottom:8px;letter-spacing:.05em;text-transform:uppercase">Vacances NC 2026</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-s)">
+            <div style="display:flex;justify-content:space-between"><span>🌴 Vacances de Pâques</span><span class="tag t-teal">5 avr → 22 avr</span></div>
+            <div style="display:flex;justify-content:space-between"><span>❄ Vacances d'hiver</span><span class="tag t-blue">27 juin → 14 juil</span></div>
+            <div style="display:flex;justify-content:space-between"><span>🌸 Vacances de printemps</span><span class="tag t-purple">27 sept → 14 oct</span></div>
+            <div style="display:flex;justify-content:space-between"><span>🎄 Vacances de Noël</span><span class="tag t-amber">20 déc → 7 jan</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-family:'Lora',serif;font-size:14px;font-weight:500">Semainier — 18 mars</div>
+          <button class="btn btn-p" onclick="openModal('ev-modal')">+ Événement</button>
+        </div>
+        <div id="semainier">
+          <div style="text-align:center;padding:20px;color:var(--text-m);font-size:12px">
+            <div style="font-size:22px;margin-bottom:5px">📅</div>Aucun créneau — cliquez "+ Événement" pour commencer
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--text-m);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">Glissez des docs, vidéos ou liens vers un créneau pour les y associer.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ MA PRATIQUE ════════ -->
+  <div class="panel" id="panel-pratique">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-t" style="margin-bottom:10px">Référentiel — Métiers du professorat</div>
+        <div class="comp-item">
+          <div class="comp-label">C1 — Agir en fonctionnaire éthique et responsable</div>
+          <div class="prog-track"><div class="prog-fill" id="c1-fill" style="width:0%;background:var(--purple)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="comp-score" id="c1-score">Non évalué</div>
+            <input type="range" min="0" max="100" value="0" style="width:100px" oninput="updateComp('c1',this.value)">
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-label">C3 — Maîtriser les savoirs disciplinaires et leur didactique</div>
+          <div class="prog-track"><div class="prog-fill" id="c3-fill" style="width:0%;background:var(--purple)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="comp-score" id="c3-score">Non évalué</div>
+            <input type="range" min="0" max="100" value="0" style="width:100px" oninput="updateComp('c3',this.value)">
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-label">C4 — Concevoir et mettre en œuvre son enseignement</div>
+          <div class="prog-track"><div class="prog-fill" id="c4-fill" style="width:0%;background:var(--purple)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="comp-score" id="c4-score">Non évalué</div>
+            <input type="range" min="0" max="100" value="0" style="width:100px" oninput="updateComp('c4',this.value)">
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-label">C6 — Agir en éducateur responsable et selon des principes éthiques</div>
+          <div class="prog-track"><div class="prog-fill" id="c6-fill" style="width:0%;background:var(--purple)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="comp-score" id="c6-score">Non évalué</div>
+            <input type="range" min="0" max="100" value="0" style="width:100px" oninput="updateComp('c6',this.value)">
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-label">C7 — Maîtriser les technologies de l'information et de la communication</div>
+          <div class="prog-track"><div class="prog-fill" id="c7-fill" style="width:0%;background:var(--amber)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="comp-score" id="c7-score">Non évalué</div>
+            <input type="range" min="0" max="100" value="0" style="width:100px" oninput="updateComp('c7',this.value)">
+          </div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-label">C10 — Travailler en équipe et coopérer avec les parents et partenaires</div>
+          <div class="prog-track"><div class="prog-fill" id="c10-fill" style="width:0%;background:var(--purple)"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="comp-score" id="c10-score">Non évalué</div>
+            <input type="range" min="0" max="100" value="0" style="width:100px" oninput="updateComp('c10',this.value)">
+          </div>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px"><span style="color:var(--text-s)">Score global</span><span style="font-weight:500;color:var(--purple)" id="comp-global">—</span></div>
+          <div class="prog-track" style="margin-top:6px"><div class="prog-fill" id="comp-global-fill" style="width:0%;background:var(--purple)"></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-t" style="margin-bottom:10px">Retour réflexif — <span id="pratique-date">Semaine en cours</span></div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
+          <button class="audio-btn" id="rec-btn" onclick="toggleRecording()"><span id="rec-icon">🎙</span><span id="rec-label">Enregistrement oral</span></button>
+          <span class="tag t-teal" style="align-self:center">Transcription auto</span>
+        </div>
+        <div class="f-row">
+          <label class="f-label">Retour écrit (ou transcrit)</label>
+          <textarea class="f-textarea" id="pratique-text" style="min-height:110px" placeholder="Décris ta semaine, ce qui a bien fonctionné, tes difficultés, ce que tu voudrais améliorer... Cette réflexion sera analysée en fin de mois par ton moi 2.0."></textarea>
+        </div>
+        <button class="btn btn-p" style="width:100%" onclick="savePratique()">💾 Sauvegarder ce retour</button>
+        <div id="pratique-bilan" style="display:none;margin-top:10px;padding:10px;background:var(--purple-p);border-radius:var(--radius);font-size:12px;color:var(--purple)">
+          Retour sauvegardé. Ton moi 2.0 analysera l'ensemble de tes retours en fin de mois.
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Historique des retours réflexifs</div>
+      <div id="pratique-history">
+        <div style="text-align:center;padding:20px;color:var(--text-m);font-size:12px">
+          <div style="font-size:22px;margin-bottom:5px">📖</div>Vos retours réflexifs apparaîtront ici après sauvegarde
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ CONSEIL DE CLASSE ════════ -->
+  <div class="panel" id="panel-conseil">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div>
+          <div style="font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--text)" id="conseil-titre">Conseil de classe</div>
+          <div style="font-size:11px;color:var(--text-m);margin-top:2px" id="conseil-sous-titre">Sélectionnez une classe et une période ci-dessous</div>
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn" onclick="genConseil()">✨ Générer bilans IA</button>
+          <button class="btn btn-p" onclick="showToast('Export Word en cours...')">⬇ Export Word</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <input class="f-input" id="conseil-classe-input" placeholder="Classe (ex : 5ème B)" style="flex:1;min-width:120px">
+        <input class="f-input" id="conseil-periode-input" placeholder="Période (ex : T1 2026)" style="flex:1;min-width:120px">
+        <button class="btn btn-p" onclick="setConseilTitre()">Valider</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="c-table">
+          <thead>
+            <tr><th>Élève</th><th>Moyenne</th><th>Comportement</th><th>Profil</th><th>Appréciation IA</th><th>Décision</th></tr>
+          </thead>
+          <tbody id="conseil-tbody">
+            <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-m);font-size:12px">
+              <div style="font-size:22px;margin-bottom:6px">👥</div>
+              Ajoutez des élèves via le formulaire ci-dessous ou importez-les depuis le Suivi élèves
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </div>
+    <div class="card">
+      <div class="card-t">Saisie individuelle rapide</div>
+      <div class="grid2" style="margin-top:8px">
+        <div class="f-row"><label class="f-label">Nom de l'élève</label><input class="f-input" id="cs-nom" placeholder="Prénom Nom"></div>
+        <div class="f-row"><label class="f-label">Moyenne</label><input class="f-input" id="cs-moy" placeholder="ex : 12.5"></div>
+        <div class="f-row"><label class="f-label">Comportement</label><input class="f-input" id="cs-comp" placeholder="Calme, agité, participatif..."></div>
+        <div class="f-row"><label class="f-label">Profil</label><input class="f-input" id="cs-profil" placeholder="Standard, DYS, TDAH..."></div>
+      </div>
+      <div class="f-row"><label class="f-label">Observation libre</label><textarea class="f-textarea" id="cs-obs" placeholder="Observations, points forts, difficultés..."></textarea></div>
+      <button class="btn btn-p" onclick="addConseilEleve()">+ Ajouter au tableau</button>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODALS -->
+<!-- MODAL NOUVELLE CLASSE -->
+<div class="modal-ov" id="cls-modal">
+  <div class="modal">
+    <span class="modal-x" onclick="closeModal('cls-modal')">✕</span>
+    <div class="modal-t">Nouvelle classe</div>
+    <div class="f-row"><label class="f-label">Nom de la classe</label><input class="f-input" id="cls-nom" placeholder="ex : 5ème B, 4ème A, 3ème..."></div>
+    <div class="f-row"><label class="f-label">Niveau</label>
+      <select class="f-select" id="cls-niveau"><option>6ème</option><option>5ème</option><option>4ème</option><option>3ème</option><option>Autre</option></select>
+    </div>
+    <div class="f-row"><label class="f-label">Matière / Discipline</label><input class="f-input" id="cls-matiere" value="Français" placeholder="Français, Lettres..."></div>
+    <div class="f-row"><label class="f-label">Profil général de la classe</label><textarea class="f-textarea" id="cls-desc" style="min-height:55px" placeholder="Classe dynamique, hétérogène, difficultés en lecture..."></textarea></div>
+    <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:12px">
+      <button class="btn" onclick="closeModal('cls-modal')">Annuler</button>
+      <button class="btn btn-p" onclick="addClass()">Créer la classe</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJOUTER ÉLÈVE -->
+<div class="modal-ov" id="stu-modal">
+  <div class="modal" style="max-width:580px">
+    <span class="modal-x" onclick="closeModal('stu-modal')">✕</span>
+    <div class="modal-t">Ajouter un élève</div>
+    <div class="grid2" style="gap:10px">
+      <div class="f-row"><label class="f-label">Prénom</label><input class="f-input" id="stu-prenom" placeholder="Prénom"></div>
+      <div class="f-row"><label class="f-label">Nom</label><input class="f-input" id="stu-nom-field" placeholder="Nom de famille"></div>
+    </div>
+    <div class="f-row"><label class="f-label">Profils / besoins spécifiques</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:5px">
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Dyslexie"> Dyslexie</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Dysorthographie"> Dysorthographie</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="TDAH"> TDAH</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Précoce (EIP)"> Précoce (EIP)</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Allophone"> Allophone</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Trouble anxieux"> Trouble anxieux</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Tiers temps"> Tiers temps</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="PAP"> PAP</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="PPS"> PPS</label>
+      </div>
+    </div>
+    <div class="f-row"><label class="f-label">Autre besoin spécifique</label><input class="f-input" id="stu-autre-besoin" placeholder="Précisez si besoin..."></div>
+    <div class="f-row"><label class="f-label">Niveau en français</label>
+      <select class="f-select" id="stu-niveau-sco">
+        <option value="">— Non renseigné —</option>
+        <option>En difficulté</option><option>Fragile</option><option>Intermédiaire</option><option>Bon</option><option>Excellent</option>
+      </select>
+    </div>
+    <div class="grid2" style="gap:10px">
+      <div class="f-row"><label class="f-label">Points forts</label><input class="f-input" id="stu-points-forts" placeholder="ex : Oral, créativité..."></div>
+      <div class="f-row"><label class="f-label">Points de vigilance</label><input class="f-input" id="stu-vigilance" placeholder="ex : Lenteur, agitation..."></div>
+    </div>
+    <div class="f-row"><label class="f-label">Observation initiale</label><textarea class="f-textarea" id="stu-obs-init" style="min-height:50px" placeholder="Toute information utile pour le suivi..."></textarea></div>
+    <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:12px">
+      <button class="btn" onclick="closeModal('stu-modal')">Annuler</button>
+      <button class="btn btn-p" onclick="addStudent()">Ajouter l'élève</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MODIFIER ÉLÈVE -->
+<div class="modal-ov" id="edit-stu-modal">
+  <div class="modal" style="max-width:580px">
+    <span class="modal-x" onclick="closeModal('edit-stu-modal')">✕</span>
+    <div class="modal-t">Modifier le profil</div>
+    <div class="grid2" style="gap:10px">
+      <div class="f-row"><label class="f-label">Prénom</label><input class="f-input" id="edit-stu-prenom"></div>
+      <div class="f-row"><label class="f-label">Nom</label><input class="f-input" id="edit-stu-nom-field"></div>
+    </div>
+    <div class="f-row"><label class="f-label">Profils / besoins spécifiques</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:5px" id="edit-profil-checkboxes">
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Dyslexie"> Dyslexie</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Dysorthographie"> Dysorthographie</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="TDAH"> TDAH</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Précoce (EIP)"> Précoce (EIP)</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Allophone"> Allophone</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Trouble anxieux"> Trouble anxieux</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="Tiers temps"> Tiers temps</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="PAP"> PAP</label>
+        <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;background:var(--gray-100);padding:4px 9px;border-radius:99px;border:1px solid var(--border-s)"><input type="checkbox" value="PPS"> PPS</label>
+      </div>
+    </div>
+    <div class="f-row"><label class="f-label">Autre besoin</label><input class="f-input" id="edit-stu-autre-besoin"></div>
+    <div class="f-row"><label class="f-label">Niveau en français</label>
+      <select class="f-select" id="edit-stu-niveau-sco">
+        <option value="">— Non renseigné —</option>
+        <option>En difficulté</option><option>Fragile</option><option>Intermédiaire</option><option>Bon</option><option>Excellent</option>
+      </select>
+    </div>
+    <div class="grid2" style="gap:10px">
+      <div class="f-row"><label class="f-label">Points forts</label><input class="f-input" id="edit-stu-points-forts"></div>
+      <div class="f-row"><label class="f-label">Points de vigilance</label><input class="f-input" id="edit-stu-vigilance"></div>
+    </div>
+    <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:12px">
+      <button class="btn" onclick="closeModal('edit-stu-modal')">Annuler</button>
+      <button class="btn btn-p" onclick="saveEditStu()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS EXISTANTS -->
+<div class="modal-ov" id="link-modal">
+  <div class="modal">
+    <span class="modal-x" onclick="closeModal('link-modal')">✕</span>
+    <div class="modal-t">Ajouter un lien web</div>
+    <div class="f-row"><label class="f-label">URL</label><input class="f-input" id="lk-url" type="url" placeholder="https://..."></div>
+    <div class="f-row"><label class="f-label">Titre</label><input class="f-input" id="lk-title" placeholder="Nom de la ressource"></div>
+    <div class="f-row"><label class="f-label">Tags (virgules)</label><input class="f-input" id="lk-tags" placeholder="Zola, Réalisme, 5ème B"></div>
+    <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:12px">
+      <button class="btn" onclick="closeModal('link-modal')">Annuler</button>
+      <button class="btn btn-p" onclick="addLink()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="ev-modal">
+  <div class="modal">
+    <span class="modal-x" onclick="closeModal('ev-modal')">✕</span>
+    <div class="modal-t">Ajouter un événement</div>
+    <div class="f-row"><label class="f-label">Titre</label><input class="f-input" id="ev-title" placeholder="ex : Conseil de classe 5ème B"></div>
+    <div class="f-row"><label class="f-label">Date</label><input class="f-input" id="ev-date" type="date"></div>
+    <div class="f-row"><label class="f-label">Heure</label><input class="f-input" id="ev-time" type="time"></div>
+    <div class="f-row"><label class="f-label">Type</label>
+      <select class="f-select" id="ev-type"><option>Cours</option><option>Conseil</option><option>Réunion</option><option>DNB / Brevet</option><option>Vacances NC</option></select>
+    </div>
+    <div class="f-row"><label class="f-label">Joindre un document (optionnel)</label><input type="file" class="f-input"></div>
+    <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:12px">
+      <button class="btn" onclick="closeModal('ev-modal')">Annuler</button>
+      <button class="btn btn-p" onclick="addEvent()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-ov" id="bilan-modal">
+  <div class="modal" style="max-width:640px">
+    <span class="modal-x" onclick="closeModal('bilan-modal')">✕</span>
+    <div class="modal-t" id="bilan-modal-t">Analyse — Mon moi 2.0</div>
+    <div id="bilan-modal-body" style="font-size:13px;line-height:1.75;color:var(--text);margin-top:4px"></div>
+    <div style="display:flex;gap:7px;margin-top:14px">
+      <button class="btn btn-p" onclick="closeModal('bilan-modal')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BRIDGE CLAUDE.AI — gratuit, sans clé -->
+<div class="modal-ov" id="bridge-modal">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-t">🤖 Générer via Claude.ai</div>
+    <div style="background:var(--teal-p);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--teal);line-height:1.6">
+      Votre abonnement Claude.ai est suffisant — pas besoin de payer quoi que ce soit en plus. Copiez le prompt, collez-le dans Claude.ai, puis recopiez la réponse ici.
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+      <label class="f-label" style="margin:0;white-space:nowrap">① Votre demande (prompt prêt)</label>
+      <button class="btn btn-p" onclick="copyBridgePrompt()" style="white-space:nowrap;margin-left:auto">📋 Copier &amp; ouvrir Claude.ai</button>
+    </div>
+    <textarea id="bridge-prompt-txt" style="width:100%;height:130px;font-size:11px;padding:8px 10px;border:1px solid var(--border-s);border-radius:var(--radius-sm);background:var(--gray-100);color:var(--text-s);font-family:var(--font-sans);line-height:1.5;resize:none;margin-bottom:12px" readonly></textarea>
+    <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+      <label class="f-label" style="margin:0">② Collez ici la réponse de Claude.ai</label>
+    </div>
+    <textarea id="bridge-response-txt" style="width:100%;height:130px;font-size:12px;padding:8px 10px;border:1px solid var(--border-s);border-radius:var(--radius-sm);background:#fff;color:var(--text);font-family:var(--font-sans);line-height:1.5;resize:none;margin-bottom:12px" placeholder="Copiez la réponse de Claude.ai et collez-la ici, puis cliquez Valider..."></textarea>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <button class="btn" style="font-size:11px;color:var(--text-m)" onclick="openApiKeyModal()">🔑 J'ai une clé API (automatique)</button>
+      <div style="display:flex;gap:7px">
+        <button class="btn" onclick="document.getElementById('bridge-modal').classList.remove('open')">Annuler</button>
+        <button class="btn btn-p" onclick="useBridgeResponse()">✓ Valider la réponse</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CLÉ API — optionnel, pour mode automatique -->
+<div class="modal-ov" id="apikey-modal">
+  <div class="modal" style="max-width:460px">
+    <span class="modal-x" onclick="closeApiKeyModal()">✕</span>
+    <div class="modal-t">🔑 Clé API (optionnel)</div>
+    <div style="background:var(--blue-p);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--blue);line-height:1.6">
+      Sans clé, l'application fonctionne en <strong>mode Bridge</strong> via Claude.ai (gratuit). Si vous avez un jour une clé API, saisissez-la ici pour un mode entièrement automatique.
+    </div>
+    <div class="f-row">
+      <label class="f-label">Clé API (OpenRouter sk-or- ou Anthropic sk-ant-)</label>
+      <input class="f-input" id="apikey-input" type="password" placeholder="sk-or-... ou sk-ant-..." autocomplete="off" style="font-family:monospace;font-size:12px">
+      <div id="apikey-error" style="display:none;font-size:11px;color:var(--coral);margin-top:4px">Format non reconnu (sk-or-... ou sk-ant-...)</div>
+    </div>
+    <div style="font-size:11px;color:var(--text-m);margin-bottom:14px">Laissez vide pour rester en mode Bridge Claude.ai gratuit.</div>
+    <div style="display:flex;gap:7px;justify-content:flex-end">
+      <button class="btn" onclick="closeApiKeyModal()">Annuler</button>
+      <button class="btn btn-p" onclick="validateApiKey()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+const pageTitles={dashboard:'Tableau de bord',biblio:'Bibliothèque & Ressources',moi2:'Mon moi 2.0',sequences:'Séquences & Séances',fiches:'Créateur de fiches & supports',suivi:'Suivi élèves & classes',calendrier:'Calendrier Nouvelle-Calédonie',pratique:'Ma pratique & réflexivité',conseil:'Conseil de classe'};
+const pageSubs={dashboard:'Bienvenue — Semaine du 18 mars 2026',biblio:'Glissez-déposez pour enrichir · Analysez avec l\'IA',moi2:'Discussion spontanée entre profs · Votre alter ego pédagogique',sequences:'Générer, planifier, suivre vos séquences et séances',fiches:'Fiches élèves, prof, diaporamas, cartes mentales',suivi:'Suivi individualisé avec solutions IA par profil',calendrier:'Calendrier scolaire NC + semainier personnalisé',pratique:'Référentiel de compétences · Retour réflexif mensuel',conseil:'Synthèse et bilans préparés par l\'IA'};
+
+function go(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.s-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  document.getElementById('tb-title').textContent=pageTitles[id]||id;
+  document.getElementById('tb-sub').textContent=pageSubs[id]||'';
+}
+
+// ════════════════════════════════════════
+// TODOS
+// ════════════════════════════════════════
+function toggleTodo(cb){
+  cb.classList.toggle('done');
+  cb.textContent=cb.classList.contains('done')?'✓':'';
+  const t=cb.parentElement.querySelector('.todo-txt');
+  if(t)t.classList.toggle('done');
+}
+
+// ════════════════════════════════════════
+// BIBLIOTHÈQUE
+// ════════════════════════════════════════
+let bibFilter='tous', bibSort='recent', bibNextId=13;
+let resources=[];
+
+function renderBib(){
+  const q=document.getElementById('bib-search').value.toLowerCase();
+  let data=resources.filter(r=>{
+    const mf=bibFilter==='tous'||r.type===bibFilter;
+    const ms=!q||r.name.toLowerCase().includes(q)||r.tags.some(t=>t.toLowerCase().includes(q));
+    return mf&&ms;
+  });
+  if(bibSort==='name')data.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(bibSort==='type')data.sort((a,b)=>a.type.localeCompare(b.type));
+  const g=document.getElementById('bib-grid'),em=document.getElementById('bib-empty');
+  document.getElementById('bib-count').textContent=`· ${data.length} affichée${data.length>1?'s':''}`;
+  if(!data.length){g.innerHTML='';em.style.display='block';return;}
+  em.style.display='none';
+  const thumbBg={pdf:'var(--coral-p)',word:'var(--blue-p)',image:'var(--teal-p)',video:'var(--purple-p)',lien:'var(--green-p)',these:'var(--amber-p)'};
+  g.innerHTML=data.map(r=>`
+    <div class="r-card type-${r.type}" onclick="selectBibRes(${r.id})">
+      <div class="r-thumb" style="background:${thumbBg[r.type]||'var(--gray-200)'}">${r.e}</div>
+      <div class="r-name">${r.name}</div>
+      <div class="r-meta">${r.size} · ${r.date}</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">${r.tags.map(t=>`<span class="tag t-gray">${t}</span>`).join('')}</div>
+      <div class="r-acts">
+        <button class="act-btn" onclick="event.stopPropagation();selectBibRes(${r.id})">✨ IA</button>
+        <button class="act-btn" onclick="event.stopPropagation();delRes(${r.id})">🗑</button>
+      </div>
+    </div>`).join('');
+}
+
+function setBibFilter(t,el){bibFilter=t;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('ac'));el.classList.add('ac');renderBib();}
+
+function selectBibRes(id){
+  const r=resources.find(x=>x.id===id);if(!r)return;
+  document.getElementById('an-input').value=`Ressource : "${r.name}"\nTags : ${r.tags.join(', ')}\nType : ${r.type}`;
+  document.querySelector('.an-body').style.display='flex';
+  showToast(`"${r.name.substring(0,28)}..." chargée pour l'analyse`);
+}
+
+function delRes(id){
+  if(!confirm('Supprimer ?'))return;
+  resources=resources.filter(r=>r.id!==id);
+  removeFromKnowledgeBase(id);
+  renderBib();updateDashboard();
+  showToast('Ressource supprimée de la bibliothèque et de la base de connaissances');
+}
+
+// DRAG & DROP
+function dzOver(e){e.preventDefault();document.getElementById('dz').classList.add('over');}
+function dzLeave(){document.getElementById('dz').classList.remove('over');}
+function dzDrop(e){e.preventDefault();document.getElementById('dz').classList.remove('over');handleFiles(e.dataTransfer.files);}
+
+function handleFiles(files){
+  if(!files||!files.length)return;
+  const arr=Array.from(files);let i=0;
+  function next(){
+    if(i>=arr.length){
+      document.getElementById('up-prog').style.display='none';
+      renderBib();
+      updateDashboard();showToast(`${arr.length} fichier${arr.length>1?'s':''} ajouté${arr.length>1?'s':''} à la bibliothèque et à la base de connaissances`);
+      return;
+    }
+    const f=arr[i++];
+    document.getElementById('up-prog').style.display='flex';
+    document.getElementById('up-name').textContent=`Lecture de "${f.name}"...`;
+    let p=0;
+    const iv=setInterval(()=>{
+      p+=Math.random()*18+8;if(p>=100){p=100;clearInterval(iv);
+        const ext=f.name.split('.').pop().toLowerCase();
+        const tm={pdf:'pdf',doc:'word',docx:'word',jpg:'image',jpeg:'image',png:'image',gif:'image',mp4:'video',mov:'video',pptx:'word'};
+        const em={pdf:'📄',word:'📝',image:'🖼',video:'🎬',lien:'🔗',these:'📖'};
+        const type=tm[ext]||'pdf';
+        const sz=f.size>1024*1024?(f.size/(1024*1024)).toFixed(1)+' Mo':(f.size/1024).toFixed(0)+' Ko';
+        const newId=bibNextId++;
+        extractFileContent(f).then(content=>{
+          addToKnowledgeBase(newId, f.name, type, content, []);
+        });
+        resources.unshift({id:newId,name:f.name.replace(/\.[^.]+$/,''),type,size:sz,date:'À l\'instant',tags:['Nouveau'],e:em[type]||'📄'});
+        setTimeout(next,200);
+      }
+      document.getElementById('up-fill').style.width=p+'%';
+      document.getElementById('up-pct').textContent=Math.round(p)+'%';
+    },70);
+  }
+  next();
+}
+
+function addLink(){
+  const url=document.getElementById('lk-url').value,
+        title=document.getElementById('lk-title').value||url,
+        tags=document.getElementById('lk-tags').value.split(',').map(t=>t.trim()).filter(Boolean);
+  if(!url){showToast('Entrez une URL');return;}
+  const newId=bibNextId++;
+  const content=`[Lien web : "${title}" — URL : ${url}. Tags : ${tags.join(', ')||'aucun'}.]`;
+  resources.unshift({id:newId,name:title,type:'lien',size:'Lien',date:'À l\'instant',tags:tags.length?tags:['Lien'],e:'🔗'});
+  addToKnowledgeBase(newId, title, 'lien', content, tags);
+  closeModal('link-modal');renderBib();updateDashboard();
+  showToast('Lien ajouté à la bibliothèque et à la base de connaissances');
+  ['lk-url','lk-title','lk-tags'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ════════════════════════════════════════
+// AI CALLS
+// ════════════════════════════════════════
+let lastAIText='',lastFicheText='';
+
+// ════════════════════════════════════════
+// BASE DE CONNAISSANCES — BIBLIOTHÈQUE VIVANTE
+// Chaque document déposé devient une source que l'IA utilise dans tous les onglets
+// ════════════════════════════════════════
+let knowledgeBase = []; // [{id, name, type, content, tags, date}]
+
+// Extrait le texte lisible d'un fichier déposé
+async function extractFileContent(file) {
+  return new Promise(resolve => {
+    const ext = file.name.split('.').pop().toLowerCase();
+    // Texte brut et code
+    if (['txt','md','html','csv','json'].includes(ext)) {
+      const r = new FileReader();
+      r.onload = e => resolve(e.target.result.substring(0, 8000));
+      r.onerror = () => resolve('');
+      r.readAsText(file);
+    }
+    // PDF et Word : on lit en base64 et on demande à l'IA d'en extraire le sens
+    else if (['pdf','doc','docx'].includes(ext)) {
+      const r = new FileReader();
+      r.onload = e => {
+        // On stocke une description générique — l'IA sera informée du nom et des tags
+        resolve(`[Fichier ${ext.toUpperCase()} : "${file.name}" — ${(file.size/1024).toFixed(0)} Ko. Contenu non extractible directement, utiliser le nom et les tags pour contextualiser.]`);
+      };
+      r.onerror = () => resolve('');
+      r.readAsDataURL(file);
+    }
+    // Images
+    else if (['jpg','jpeg','png','gif','webp'].includes(ext)) {
+      resolve(`[Image : "${file.name}" — ${(file.size/1024).toFixed(0)} Ko. Ressource visuelle disponible dans la bibliothèque.]`);
+    }
+    // Vidéo
+    else if (['mp4','mov','avi','mkv'].includes(ext)) {
+      resolve(`[Vidéo : "${file.name}" — ${(file.size/(1024*1024)).toFixed(1)} Mo. Ressource vidéo disponible dans la bibliothèque.]`);
+    }
+    else {
+      resolve(`[Fichier : "${file.name}"]`);
+    }
+  });
+}
+
+// Construit le contexte documentaire à injecter dans chaque prompt IA
+// Sélectionne les N ressources les plus récentes + celles qui matchent des mots-clés
+function buildKnowledgeContext(userPrompt = '', maxDocs = 5) {
+  if (!knowledgeBase.length) return '';
+  
+  // Scoring par pertinence : mots du prompt vs nom + tags de chaque ressource
+  const words = userPrompt.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+  const scored = knowledgeBase.map(doc => {
+    const haystack = (doc.name + ' ' + (doc.tags||[]).join(' ')).toLowerCase();
+    const score = words.reduce((s, w) => s + (haystack.includes(w) ? 2 : 0), 0);
+    return { ...doc, score };
+  });
+  
+  // Trier : d'abord les plus pertinents, ensuite les plus récents
+  scored.sort((a, b) => b.score - a.score || b.id - a.id);
+  const selected = scored.slice(0, maxDocs);
+  
+  if (!selected.length) return '';
+  
+  const docs = selected.map(d =>
+    `— "${d.name}"${d.tags?.length ? ' [' + d.tags.join(', ') + ']' : ''} :\n${d.content || '(métadonnées disponibles)'}`
+  ).join('\n\n');
+  
+  return `\n\n---\n📚 RESSOURCES DE TA BIBLIOTHÈQUE (${knowledgeBase.length} au total — voici les plus pertinentes) :\n${docs}\n---\nAppuie-toi sur ces ressources dans ta réponse quand c'est pertinent. Cite les noms de documents si tu t'en sers.`;
+}
+
+// Indicateur visuel de la base de connaissances dans la topbar
+function updateKBIndicator() {
+  let el = document.getElementById('kb-indicator');
+  if (!el) {
+    el = document.createElement('span');
+    el.id = 'kb-indicator';
+    el.style.cssText = 'font-size:11px;padding:3px 9px;border-radius:99px;cursor:pointer;transition:all .2s;white-space:nowrap';
+    el.onclick = () => go('biblio', document.querySelector('[onclick*=biblio]'));
+    document.getElementById('tb-actions').prepend(el);
+  }
+  if (knowledgeBase.length === 0) {
+    el.style.background = 'var(--gray-200)';
+    el.style.color = 'var(--gray-600)';
+    el.textContent = '📚 Base vide';
+  } else {
+    el.style.background = 'var(--teal-p)';
+    el.style.color = 'var(--teal)';
+    el.textContent = `📚 ${knowledgeBase.length} doc${knowledgeBase.length > 1 ? 's' : ''} actif${knowledgeBase.length > 1 ? 's' : ''}`;
+  }
+}
+
+// Ajoute un document à la base de connaissances
+function addToKnowledgeBase(id, name, type, content, tags) {
+  // Évite les doublons
+  knowledgeBase = knowledgeBase.filter(d => d.id !== id);
+  knowledgeBase.unshift({ id, name, type, content: content.substring(0, 6000), tags, date: new Date().toLocaleDateString('fr-FR') });
+  updateKBIndicator();
+}
+
+// Retire un document de la base
+function removeFromKnowledgeBase(id) {
+  knowledgeBase = knowledgeBase.filter(d => d.id !== id);
+  updateKBIndicator();
+}
+
+// ════════════════════════════════════════
+// MODE IA — Bridge Claude.ai (gratuit) ou clé API optionnelle
+// ════════════════════════════════════════
+
+// Deux modes :
+// 1. BRIDGE (défaut, gratuit) : prépare le prompt → ouvre claude.ai → vous collez la réponse
+// 2. API : si une clé est saisie, appels directs automatiques
+
+function getApiKey() { return localStorage.getItem('ap_api_key') || ''; }
+function saveApiKey(key) { localStorage.setItem('ap_api_key', key.trim()); }
+function getMode() { return getApiKey() ? 'api' : 'bridge'; }
+
+// ── APPEL IA PRINCIPAL ────────────────────────────
+async function callAI(systemPrompt, userMsg, onChunk, onDone = ()=>{}, onError = ()=>{}) {
+  const apiKey = getApiKey();
+  const kbContext = buildKnowledgeContext(userMsg);
+
+  if (apiKey) {
+    // Mode API automatique
+    const enrichedSystem = systemPrompt + kbContext;
+    const isAnthropic = apiKey.startsWith('sk-ant-');
+    try {
+      let txt = '';
+      if (isAnthropic) {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+          body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1500, system: enrichedSystem, messages: [{ role: 'user', content: userMsg }] })
+        });
+        if (res.status === 401) { showToast('Clé invalide'); openApiKeyModal(); onError(new Error('401')); return; }
+        const data = await res.json(); txt = data.content?.[0]?.text || '';
+      } else {
+        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}`, 'HTTP-Referer': 'aide-professeur-nc', 'X-Title': 'Aide Professeur NC' },
+          body: JSON.stringify({ model: 'mistralai/mistral-7b-instruct:free', max_tokens: 1500, messages: [{ role: 'system', content: enrichedSystem }, { role: 'user', content: userMsg }] })
+        });
+        if (res.status === 401) { showToast('Clé invalide'); openApiKeyModal(); onError(new Error('401')); return; }
+        const data = await res.json(); txt = data.choices?.[0]?.message?.content || '';
+      }
+      if (txt) { onChunk(txt); onDone(txt); } else throw new Error('Réponse vide');
+    } catch(e) { showToast('Erreur IA : ' + e.message); onError(e); }
+
+  } else {
+    // Mode Bridge Claude.ai — ouvre une fenêtre avec le prompt prêt à coller
+    const kbSnippet = knowledgeBase.length
+      ? `\n\n[Ressources disponibles dans ma bibliothèque : ${knowledgeBase.slice(0,3).map(d=>d.name).join(', ')}${knowledgeBase.length>3?' et '+(knowledgeBase.length-3)+' autres':''}]`
+      : '';
+    const fullPrompt = systemPrompt.substring(0, 300) + '\n\n' + userMsg + kbSnippet;
+    openBridgeModal(fullPrompt, onChunk, onDone);
+  }
+}
+
+// ── MODAL BRIDGE CLAUDE.AI ────────────────────────
+let bridgeCallback = null;
+
+function openBridgeModal(prompt, onChunk, onDone) {
+  bridgeCallback = { onChunk, onDone };
+  document.getElementById('bridge-prompt-txt').value = prompt;
+  document.getElementById('bridge-response-txt').value = '';
+  document.getElementById('bridge-modal').classList.add('open');
+}
+
+function copyBridgePrompt() {
+  const txt = document.getElementById('bridge-prompt-txt').value;
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast('Prompt copié ! Collez-le dans Claude.ai');
+    // Ouvre Claude.ai dans un nouvel onglet
+    window.open('https://claude.ai/new', '_blank');
+  });
+}
+
+function useBridgeResponse() {
+  const resp = document.getElementById('bridge-response-txt').value.trim();
+  if (!resp) { showToast('Collez d\'abord la réponse de Claude.ai ci-dessous'); return; }
+  document.getElementById('bridge-modal').classList.remove('open');
+  if (bridgeCallback) {
+    bridgeCallback.onChunk(resp);
+    bridgeCallback.onDone(resp);
+    bridgeCallback = null;
+  }
+}
+
+// ── MODAL CLÉ API (optionnel) ─────────────────────
+function openApiKeyModal() {
+  document.getElementById('apikey-modal').classList.add('open');
+  const saved = getApiKey();
+  if (saved) document.getElementById('apikey-input').value = saved;
+}
+function closeApiKeyModal() { document.getElementById('apikey-modal').classList.remove('open'); }
+
+function validateApiKey() {
+  const key = document.getElementById('apikey-input').value.trim();
+  if (key && !key.startsWith('sk-or-') && !key.startsWith('sk-ant-')) {
+    document.getElementById('apikey-error').style.display = 'block'; return;
+  }
+  document.getElementById('apikey-error').style.display = 'none';
+  saveApiKey(key);
+  closeApiKeyModal();
+  updateApiKeyIndicator();
+  showToast(key ? '✓ IA automatique activée !' : 'Mode Bridge Claude.ai actif');
+}
+
+function updateApiKeyIndicator() {
+  const key = getApiKey();
+  let el = document.getElementById('apikey-indicator');
+  if (!el) {
+    el = document.createElement('span');
+    el.id = 'apikey-indicator';
+    el.style.cssText = 'font-size:11px;padding:3px 9px;border-radius:99px;cursor:pointer;white-space:nowrap;border:1px solid;transition:all .2s';
+    el.onclick = openApiKeyModal;
+    document.getElementById('tb-actions').insertBefore(el, document.getElementById('tb-actions').firstChild);
+  }
+  if (key) {
+    el.style.background = 'var(--green-p)'; el.style.color = 'var(--green)'; el.style.borderColor = 'var(--green-l)';
+    el.textContent = key.startsWith('sk-ant-') ? '🤖 Claude direct' : '🤖 IA auto';
+  } else {
+    el.style.background = 'var(--teal-p)'; el.style.color = 'var(--teal)'; el.style.borderColor = 'var(--teal-l)';
+    el.textContent = '🤖 Via Claude.ai';
+  }
+}
+
+const SYSTEM_BASE = "Tu es l'assistante pédagogique personnelle d'une professeure certifiée de Lettres au collège en Nouvelle-Calédonie. Tu réponds en français, de façon concise, pratique, structurée. Tu utilises un ton collégial et bienveillant. Formate ta réponse avec des titres **en gras** et des points clairs.";
+
+async function analyzeAI(instruction){
+  const txt=document.getElementById('an-input').value;
+  const resp=document.getElementById('an-resp'),hd=document.getElementById('an-resp-hd'),body=document.getElementById('an-resp-txt'),acts=document.getElementById('an-resp-acts');
+  resp.style.display='block';hd.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span><span style="margin-left:5px;color:var(--text-m)">En cours...</span>';body.innerHTML='';acts.style.display='none';
+  resp.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const prompt=txt?`Ressource :\n\n${txt}\n\n${instruction}.`:`${instruction}. Donne une réponse courte et pratique.`;
+  await callAI(SYSTEM_BASE,prompt,
+    t=>{body.innerHTML=formatAI(t);},
+    t=>{lastAIText=t;hd.innerHTML='<span style="color:var(--teal);font-weight:500">✓ Mon moi 2.0</span>';acts.style.display='flex';},
+    ()=>{hd.innerHTML='<span style="color:var(--coral)">✕ Erreur de connexion</span>';body.innerHTML='<span style="font-size:12px;color:var(--text-m)">Impossible de contacter l\'IA. Vérifiez votre connexion.</span>';}
+  );
+}
+
+function formatAI(t){return t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>').replace(/^/,'<p>').replace(/$/,'</p>');}
+
+function copyAn(){if(lastAIText){navigator.clipboard.writeText(lastAIText);showToast('Copié !');}}
+function saveAnToLib(){if(!lastAIText)return;resources.unshift({id:bibNextId++,name:'Analyse IA — '+new Date().toLocaleDateString('fr-FR'),type:'word',size:'Généré',date:'À l\'instant',tags:['IA','Analyse'],e:'✨'});renderBib();updateDashboard();showToast('Sauvegardé dans la bibliothèque');}
+
+// MOI 2.0 CHAT
+const chatHistory={moi2:[{role:'assistant',content:'Bonjour ! Je suis ton moi 2.0 — ta collègue disponible à tout moment. Qu\'est-ce qui te préoccupe aujourd\'hui ?'}]};
+
+async function sendChat(room){
+  const field=document.getElementById('chat-field-'+room),msgs=document.getElementById('msgs-'+room);
+  const txt=field.value.trim();if(!txt)return;
+  field.value='';
+  chatHistory[room].push({role:'user',content:txt});
+  appendMsg(msgs,'user',txt);
+  const apiKey=getApiKey();
+  if(!apiKey){
+    const kbCtx=buildKnowledgeContext(txt);
+    const hist=chatHistory[room].slice(-4).map(m=>(m.role==='user'?'Moi : ':'Assistante : ')+m.content).join('\n');
+    const fullPrompt=SYSTEM_BASE.substring(0,200)+'\n\nContexte :\n'+hist+'\n\nMa question : '+txt+(kbCtx?'\n'+kbCtx:'');
+    navigator.clipboard.writeText(fullPrompt).catch(()=>{});
+    window.open('https://claude.ai/new','_blank');
+    const thinkBubble=appendMsg(msgs,'ai','<div style="font-size:12px;color:var(--text-m);margin-bottom:6px">\u{1F4CB} Prompt copi\u00e9 + Claude.ai ouvert. Collez la r\u00e9ponse ici\u00a0:</div><textarea style="width:100%;padding:6px 8px;font-size:11px;border:1px solid var(--border-s);border-radius:var(--radius-sm);resize:none;height:70px;background:#fff" placeholder="Collez la r\u00e9ponse de Claude.ai puis Entr\u00e9e\u2026"></textarea>');
+    const ta=thinkBubble.querySelector('textarea');
+    ta.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&!e.shiftKey){
+        e.preventDefault();
+        const resp=ta.value.trim();
+        if(!resp)return;
+        thinkBubble.querySelector('.bubble').innerHTML=formatAI(resp);
+        chatHistory[room].push({role:'assistant',content:resp});
+        msgs.scrollTop=msgs.scrollHeight;
+      }
+    });
+    return;
+  }
+  const thinkBubble=appendMsg(msgs,'ai','<span class="typing-dots"><span></span><span></span><span></span></span>');
+  const kbCtx=buildKnowledgeContext(txt);
+  const sysMsg=SYSTEM_BASE+kbCtx+' Tu parles \u00e0 ta coll\u00e8gue prof de fran\u00e7ais au coll\u00e8ge. Sois spontan\u00e9e, directe, chaleureuse.';
+  const history=chatHistory[room].map(m=>({role:m.role,content:m.content}));
+  const isAnthropic=apiKey.startsWith('sk-ant-');
+  try{
+    let reply='';
+    if(isAnthropic){
+      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sysMsg,messages:history})});
+      const data=await res.json();reply=data.content?.[0]?.text||'...';
+    }else{
+      const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+apiKey,'HTTP-Referer':'aide-professeur-nc'},body:JSON.stringify({model:'mistralai/mistral-7b-instruct:free',max_tokens:1000,messages:[{role:'system',content:sysMsg},...history]})});
+      const data=await res.json();reply=data.choices?.[0]?.message?.content||'...';
+    }
+    thinkBubble.querySelector('.bubble').innerHTML=formatAI(reply);
+    chatHistory[room].push({role:'assistant',content:reply});
+  }catch(e){thinkBubble.querySelector('.bubble').innerHTML='<span style="color:var(--text-m);font-size:12px">Erreur connexion.</span>';}
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function appendMsg(container,type,html){
+  const d=document.createElement('div');d.className='msg msg-'+type;
+  d.innerHTML=`<div class="bubble bubble-${type}">${html}</div><div class="msg-time">${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>`;
+  container.appendChild(d);container.scrollTop=container.scrollHeight;return d;
+}
+
+function quickChat(room,msg){
+  document.getElementById('chat-field-'+room).value=msg;
+  sendChat(room);
+}
+
+// PHOTO
+function loadPhoto(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const url=e.target.result;
+    const ph=document.getElementById('photo-placeholder');ph.style.display='none';
+    const pz=document.getElementById('photo-zone');
+    let img=pz.querySelector('img');if(!img){img=document.createElement('img');pz.insertBefore(img,pz.querySelector('input'));}
+    img.src=url;
+    // Update sidebar + chat avatars
+    const sav=document.getElementById('sidebar-avatar');sav.innerHTML=`<img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    const cav=document.getElementById('chat-avatar');cav.innerHTML=`<img src="${url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+    showToast('Photo chargée — ton moi 2.0 te ressemble maintenant !');
+  };
+  reader.readAsDataURL(file);
+}
+
+function updateProfName(){
+  const n=document.getElementById('prof-prenom').value||'Mon espace';
+  document.getElementById('sidebar-name').textContent=n;
+  document.getElementById('chat-av-name').textContent=n+' 2.0 — Professeure certifiée de Lettres';
+}
+
+// SÉQUENCES
+async function genSequence(){
+  const idea=document.getElementById('seq-idea').value,classe=document.getElementById('seq-classe').value,profil=document.getElementById('seq-profil').value,duree=document.getElementById('seq-duree').value;
+  if(!idea){showToast('Entrez une idée ou une œuvre');return;}
+  document.getElementById('seq-active-label').textContent=`${classe} : ${idea}`;
+  const resp=document.getElementById('seq-gen-resp');resp.style.display='block';resp.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span><span style="margin-left:6px;font-size:12px;color:var(--text-m)">Génération en cours...</span>';
+  const prompt=`Crée une séquence pédagogique de ${duree} pour une classe de ${classe} (profil : ${profil}) sur le sujet : "${idea}". Format : liste numérotée des séances avec titre, objectif principal, et 3 activités clés. Puis une to-do list de préparation.`;
+  await callAI(SYSTEM_BASE,prompt,
+    t=>{resp.innerHTML=formatAI(t);},
+    t=>{showToast('Séquence générée !');addSeqHistory(`${idea} — ${classe}`,t);},
+    ()=>{resp.innerHTML='<span style="color:var(--coral);font-size:12px">Erreur IA</span>';}
+  );
+}
+
+// FICHES
+let currentFicheType='';
+const ficheTitles={diaporama:'Créer un diaporama',standard:'Fiche élève standard',adaptee:'Fiche élève adaptée',prof:'Fiche professeur',carte:'Carte mentale',schema:'Schéma conceptuel'};
+
+function openFicheModal(type){
+  currentFicheType=type;
+  const panel=document.getElementById('fiche-gen-panel');panel.style.display='block';
+  document.getElementById('fiche-gen-title').textContent=ficheTitles[type]||type;
+  document.getElementById('fiche-profil-row').style.display=type==='adaptee'?'flex':'none';
+  document.getElementById('fiche-resp').style.display='none';
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function genFiche(){
+  const sujet=document.getElementById('fiche-sujet').value,niveau=document.getElementById('fiche-niveau').value,profil=document.getElementById('fiche-profil').value;
+  if(!sujet){showToast('Entrez un sujet');return;}
+  const prompts={
+    diaporama:`Crée un plan de diaporama pour un cours de ${niveau} sur "${sujet}". Format : titre de la séance, objectifs (3 max), puis 6-8 diapos avec titre et 3 points clés chacune.`,
+    standard:`Crée une fiche élève standard pour une classe de ${niveau} sur "${sujet}". Sections : titre, objectifs, cours structuré, exemples, exercices d'application.`,
+    adaptee:`Crée une fiche élève adaptée pour un élève ${profil} de ${niveau} sur "${sujet}". Adapte : police, espacement, longueur des consignes, découpage des tâches, supports visuels recommandés.`,
+    prof:`Crée une fiche professeur complète pour un cours de ${niveau} sur "${sujet}". Sections : savoirs scientifiques, références bibliographiques, points clés à transmettre, difficultés prévisibles des élèves, pistes pédagogiques.`,
+    carte:`Crée une carte mentale structurée sur "${sujet}" pour un cours de ${niveau}. Format : idée centrale, 5-6 branches principales, 2-3 sous-branches chacune. Format texte indenté.`,
+    schema:`Crée un schéma conceptuel montrant les relations entre les notions clés de "${sujet}" pour un cours de ${niveau}. Format texte structuré avec flèches et relations.`
+  };
+  const resp=document.getElementById('fiche-resp'),hd=document.getElementById('fiche-resp-hd'),txt=document.getElementById('fiche-resp-txt');
+  resp.style.display='block';hd.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';txt.innerHTML='';
+  await callAI(SYSTEM_BASE,prompts[currentFicheType]||prompts.standard,
+    t=>{txt.innerHTML=formatAI(t);},
+    t=>{lastFicheText=t;hd.innerHTML='<span style="color:var(--teal);font-weight:500">✓ Mon moi 2.0</span>';addFicheHistory(`${ficheTitles[currentFicheType]||currentFicheType} — ${sujet}`,currentFicheType);},
+    ()=>{hd.innerHTML='<span style="color:var(--coral)">✕ Erreur</span>';}
+  );
+}
+function copyFiche(){if(lastFicheText){navigator.clipboard.writeText(lastFicheText);showToast('Copié !');}}
+
+// ════════════════════════════════════════
+// SUIVI ÉLÈVES — DONNÉES
+// ════════════════════════════════════════
+let classes = [];          // [{id, nom, niveau, matiere, desc, eleves:[]}]
+let currentClassId = null;
+let currentStuId = null;
+let lastFicheIAText = '';
+let clsNextId = 1, stuNextId = 1;
+
+const niveauColors = {
+  'En difficulté':'coral','Fragile':'amber','Intermédiaire':'blue','Bon':'teal','Excellent':'green',''  :'gray'
+};
+const profilColors = {
+  'Dyslexie':'amber','Dysorthographie':'amber','TDAH':'purple','Précoce (EIP)':'green',
+  'Allophone':'blue','Trouble anxieux':'coral','Tiers temps':'teal','PAP':'purple','PPS':'coral'
+};
+
+function getInitials(nom){
+  const p=nom.trim().split(' ');
+  return p.length>=2?(p[0][0]+p[p.length-1][0]).toUpperCase():nom.substring(0,2).toUpperCase();
+}
+
+// ── VUE CLASSES ──────────────────────────────────
+function renderClasses(){
+  const grid=document.getElementById('classes-grid'),empty=document.getElementById('classes-empty');
+  document.getElementById('nb-classes').textContent=`· ${classes.length} classe${classes.length>1?'s':''}`;
+  if(!classes.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  const lvlColors={
+    '6ème':'teal','5ème':'coral','4ème':'purple','3ème':'blue','Autre':'gray'
+  };
+  grid.innerHTML=classes.map(c=>{
+    const nb=c.eleves.length;
+    const besoins=c.eleves.filter(e=>e.profils.length>0||e.autreBesoin).length;
+    const col=lvlColors[c.niveau]||'gray';
+    return `<div class="r-card" style="cursor:pointer;border-top:3px solid var(--${col})" onclick="openClasse(${c.id})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div style="font-size:16px;font-weight:500;color:var(--text)">${c.nom}</div>
+        <span class="tag t-${col}">${c.niveau}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-m);margin-bottom:8px">${c.matiere||'Français'}</div>
+      ${c.desc?`<div style="font-size:11px;color:var(--text-s);margin-bottom:10px;line-height:1.4">${c.desc}</div>`:''}
+      <div style="display:flex;gap:8px;font-size:12px;color:var(--text-s)">
+        <span>👥 ${nb} élève${nb>1?'s':''}</span>
+        ${besoins?`<span>🎯 ${besoins} besoins spéc.</span>`:''}
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px">
+        <button class="btn btn-p" style="font-size:11px;padding:4px 10px" onclick="event.stopPropagation();openClasse(${c.id})">Ouvrir →</button>
+        <button class="btn" style="font-size:11px;padding:4px 8px;color:var(--coral)" onclick="event.stopPropagation();deleteClasse(${c.id})">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addClass(){
+  const nom=document.getElementById('cls-nom').value.trim();
+  if(!nom){showToast('Entrez un nom de classe');return;}
+  classes.push({
+    id:clsNextId++,nom,
+    niveau:document.getElementById('cls-niveau').value,
+    matiere:document.getElementById('cls-matiere').value||'Français',
+    desc:document.getElementById('cls-desc').value,
+    eleves:[]
+  });
+  closeModal('cls-modal');
+  ['cls-nom','cls-desc'].forEach(id=>document.getElementById(id).value='');
+  renderClasses();updateDashboard();
+  showToast(`Classe "${nom}" créée !`);
+}
+
+function deleteClasse(id){
+  const c=classes.find(x=>x.id===id);
+  if(!c||!confirm(`Supprimer la classe "${c.nom}" et ses ${c.eleves.length} élève(s) ?`))return;
+  classes=classes.filter(x=>x.id!==id);
+  renderClasses();updateDashboard();showToast('Classe supprimée');
+}
+
+function openClasse(id){
+  currentClassId=id;currentStuId=null;
+  const c=classes.find(x=>x.id===id);if(!c)return;
+  document.getElementById('eleves-classe-titre').textContent=c.nom+' — '+c.matiere;
+  document.getElementById('eleves-classe-sub').textContent=c.niveau+' · '+c.eleves.length+' élève(s) · '+c.desc;updateDashboard();
+  document.getElementById('suivi-vue-classes').style.display='none';
+  document.getElementById('suivi-vue-eleves').style.display='flex';
+  document.getElementById('suivi-vue-fiche').style.display='none';
+  document.getElementById('suivi-classe-ia').style.display='none';
+  document.getElementById('stu-detail-v2').innerHTML=`<div style="text-align:center;padding:30px 16px;color:var(--text-m)"><div style="font-size:32px;margin-bottom:8px">👆</div><div style="font-size:13px;color:var(--text-s)">Sélectionnez un élève</div><div style="font-size:12px;margin-top:3px">pour voir sa fiche et générer des ressources adaptées</div></div>`;
+  renderEleves('tous');
+}
+
+function retourClasses(){
+  document.getElementById('suivi-vue-classes').style.display='block';
+  document.getElementById('suivi-vue-eleves').style.display='none';
+  document.getElementById('suivi-vue-fiche').style.display='none';
+  currentClassId=null;currentStuId=null;
+  renderClasses();
+}
+
+// ── VUE ÉLÈVES ───────────────────────────────────
+function renderEleves(filter){
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  document.getElementById('nb-eleves').textContent=`· ${c.eleves.length}`;
+  let list=c.eleves;
+  if(filter==='besoins')list=list.filter(e=>e.profils.length>0||e.autreBesoin);
+  if(filter==='excellent')list=list.filter(e=>e.niveauSco==='Excellent');
+  const container=document.getElementById('stu-list-v2'),empty=document.getElementById('stu-list-empty');
+  if(!list.length){container.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  container.innerHTML=list.map(e=>{
+    const col=niveauColors[e.niveauSco]||'gray';
+    const hasBesoin=e.profils.length>0||e.autreBesoin;
+    return `<div class="stu-row" onclick="openFicheEleve(${e.id})" style="padding:8px 10px;border-radius:var(--radius-sm)">
+      <div class="stu-av" style="background:var(--${col}-p);color:var(--${col})">${getInitials(e.prenom+' '+e.nom)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="stu-name">${e.prenom} ${e.nom}</div>
+        <div class="stu-info">${e.niveauSco||'Niveau non renseigné'}${hasBesoin?' · '+e.profils.slice(0,2).join(', ')+(e.profils.length>2?'...':'')+(e.autreBesoin&&!e.profils.length?e.autreBesoin:''):''}</div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        ${hasBesoin?`<span class="tag t-amber" style="font-size:10px">Besoins spéc.</span>`:`<span class="tag" style="background:var(--${col}-p);color:var(--${col});font-size:10px">${e.niveauSco||'—'}</span>`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterEleves(filter,el){
+  document.querySelectorAll('#suivi-vue-eleves .chip').forEach(c=>c.classList.remove('ac'));
+  el.classList.add('ac');
+  renderEleves(filter);
+}
+
+// ── AJOUTER ÉLÈVE ────────────────────────────────
+function addStudent(){
+  const prenom=document.getElementById('stu-prenom').value.trim();
+  const nom=document.getElementById('stu-nom-field').value.trim();
+  if(!prenom||!nom){showToast('Entrez le prénom et le nom');return;}
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  const profils=Array.from(document.querySelectorAll('#stu-modal input[type=checkbox]:checked')).map(cb=>cb.value);
+  c.eleves.push({
+    id:stuNextId++,prenom,nom,
+    profils,
+    autreBesoin:document.getElementById('stu-autre-besoin').value.trim(),
+    niveauSco:document.getElementById('stu-niveau-sco').value,
+    pointsForts:document.getElementById('stu-points-forts').value.trim(),
+    vigilance:document.getElementById('stu-vigilance').value.trim(),
+    observations:[document.getElementById('stu-obs-init').value.trim()].filter(Boolean),
+    dateAjout:new Date().toLocaleDateString('fr-FR')
+  });
+  // reset
+  ['stu-prenom','stu-nom-field','stu-autre-besoin','stu-points-forts','stu-vigilance','stu-obs-init'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('#stu-modal input[type=checkbox]').forEach(cb=>cb.checked=false);
+  document.getElementById('stu-niveau-sco').value='';
+  closeModal('stu-modal');
+  renderEleves('tous');
+  document.getElementById('eleves-classe-sub').textContent=c.niveau+' · '+c.eleves.length+' élève(s) · '+c.desc;
+  showToast(`${prenom} ${nom} ajouté(e) !`);
+}
+
+// ── FICHE ÉLÈVE ──────────────────────────────────
+function openFicheEleve(stuId){
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  const e=c.eleves.find(x=>x.id===stuId);if(!e)return;
+  currentStuId=stuId;
+  document.getElementById('fiche-stu-nom').textContent=e.prenom+' '+e.nom;
+  document.getElementById('fiche-stu-classe').textContent=c.nom+' · '+c.niveau+' · '+c.matiere;
+  document.getElementById('suivi-vue-eleves').style.display='none';
+  document.getElementById('suivi-vue-fiche').style.display='flex';
+  document.getElementById('fiche-ia-zone').style.display='none';
+  renderFicheProfil(e);
+  renderObs(e);
+}
+
+function retourEleves(){
+  document.getElementById('suivi-vue-eleves').style.display='flex';
+  document.getElementById('suivi-vue-fiche').style.display='none';
+  currentStuId=null;
+  renderEleves('tous');
+}
+
+function renderFicheProfil(e){
+  const col=niveauColors[e.niveauSco]||'gray';
+  const container=document.getElementById('fiche-profil-display');
+  const profilTags=e.profils.map(p=>{
+    const pc=profilColors[p]||'gray';
+    return `<span class="tag t-${pc}" style="font-size:12px;padding:3px 10px">${p}</span>`;
+  }).join('');
+  container.innerHTML=`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      ${profilTags}
+      ${e.autreBesoin?`<span class="tag t-amber" style="font-size:12px;padding:3px 10px">${e.autreBesoin}</span>`:''}
+      ${!e.profils.length&&!e.autreBesoin?`<span style="font-size:12px;color:var(--text-m)">Pas de besoin spécifique renseigné</span>`:''}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px">
+      <div style="padding:10px;background:var(--${col}-p);border-radius:var(--radius-sm)">
+        <div style="font-size:10px;font-weight:500;color:var(--${col});margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em">Niveau en français</div>
+        <div style="font-weight:500;color:var(--${col})">${e.niveauSco||'Non renseigné'}</div>
+      </div>
+      <div style="padding:10px;background:var(--gray-100);border-radius:var(--radius-sm)">
+        <div style="font-size:10px;font-weight:500;color:var(--text-m);margin-bottom:3px;text-transform:uppercase;letter-spacing:.05em">Ajouté le</div>
+        <div style="color:var(--text-s)">${e.dateAjout||'—'}</div>
+      </div>
+    </div>
+    ${e.pointsForts?`<div style="margin-top:10px"><div style="font-size:11px;font-weight:500;color:var(--text-m);margin-bottom:4px">✅ Points forts</div><div style="font-size:12px;color:var(--text);background:var(--green-p);padding:8px 10px;border-radius:var(--radius-sm)">${e.pointsForts}</div></div>`:''}
+    ${e.vigilance?`<div style="margin-top:8px"><div style="font-size:11px;font-weight:500;color:var(--text-m);margin-bottom:4px">⚠ Points de vigilance</div><div style="font-size:12px;color:var(--text);background:var(--amber-p);padding:8px 10px;border-radius:var(--radius-sm)">${e.vigilance}</div></div>`:''}
+  `;
+}
+
+function renderObs(e){
+  const list=document.getElementById('obs-list');
+  if(!e.observations||!e.observations.length){list.innerHTML=`<div style="font-size:12px;color:var(--text-m);text-align:center;padding:12px">Aucune observation enregistrée</div>`;return;}
+  list.innerHTML=[...e.observations].reverse().map((o,i)=>`
+    <div style="padding:8px 10px;background:var(--gray-100);border-radius:var(--radius-sm);font-size:12px;color:var(--text);line-height:1.5;position:relative">
+      <div style="font-size:10px;color:var(--text-m);margin-bottom:3px">${new Date().toLocaleDateString('fr-FR')} — Observation ${e.observations.length-i}</div>
+      ${o}
+    </div>`).join('');
+}
+
+function addObs(){
+  const txt=document.getElementById('new-obs-input').value.trim();
+  if(!txt)return;
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  const e=c.eleves.find(x=>x.id===currentStuId);if(!e)return;
+  if(!e.observations)e.observations=[];
+  e.observations.push(txt);
+  document.getElementById('new-obs-input').value='';
+  renderObs(e);showToast('Observation ajoutée');
+}
+
+function openEditStuModal(){
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  const e=c.eleves.find(x=>x.id===currentStuId);if(!e)return;
+  document.getElementById('edit-stu-prenom').value=e.prenom;
+  document.getElementById('edit-stu-nom-field').value=e.nom;
+  document.getElementById('edit-stu-autre-besoin').value=e.autreBesoin||'';
+  document.getElementById('edit-stu-points-forts').value=e.pointsForts||'';
+  document.getElementById('edit-stu-vigilance').value=e.vigilance||'';
+  document.getElementById('edit-stu-niveau-sco').value=e.niveauSco||'';
+  document.querySelectorAll('#edit-profil-checkboxes input[type=checkbox]').forEach(cb=>{
+    cb.checked=(e.profils||[]).includes(cb.value);
+  });
+  openModal('edit-stu-modal');
+}
+
+function saveEditStu(){
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  const e=c.eleves.find(x=>x.id===currentStuId);if(!e)return;
+  e.prenom=document.getElementById('edit-stu-prenom').value.trim()||e.prenom;
+  e.nom=document.getElementById('edit-stu-nom-field').value.trim()||e.nom;
+  e.autreBesoin=document.getElementById('edit-stu-autre-besoin').value.trim();
+  e.pointsForts=document.getElementById('edit-stu-points-forts').value.trim();
+  e.vigilance=document.getElementById('edit-stu-vigilance').value.trim();
+  e.niveauSco=document.getElementById('edit-stu-niveau-sco').value;
+  e.profils=Array.from(document.querySelectorAll('#edit-profil-checkboxes input[type=checkbox]:checked')).map(cb=>cb.value);
+  closeModal('edit-stu-modal');
+  document.getElementById('fiche-stu-nom').textContent=e.prenom+' '+e.nom;
+  renderFicheProfil(e);
+  showToast('Profil mis à jour !');
+}
+
+// ── GÉNÉRATION IA DEPUIS FICHE ÉLÈVE ─────────────
+function getStuContext(){
+  const c=classes.find(x=>x.id===currentClassId);
+  const e=c?.eleves.find(x=>x.id===currentStuId);
+  if(!e)return null;
+  return {e,c,
+    desc:`Élève : ${e.prenom} ${e.nom} | Classe : ${c.nom} (${c.niveau}, ${c.matiere}) | Niveau : ${e.niveauSco||'non renseigné'} | Besoins spécifiques : ${[...e.profils,e.autreBesoin].filter(Boolean).join(', ')||'aucun'} | Points forts : ${e.pointsForts||'non renseignés'} | Points de vigilance : ${e.vigilance||'non renseignés'}`
+  };
+}
+
+const genPrompts={
+  fiche_seance: ctx=>`À partir du profil suivant, génère une fiche de séance adaptée pour un cours de français au collège en Nouvelle-Calédonie.\n${ctx}\nLa fiche doit contenir : objectifs différenciés, déroulé de la séance (3 phases), consignes reformulées selon le profil, supports recommandés, points d'attention spécifiques.`,
+  adaptations: ctx=>`À partir du profil suivant, liste toutes les adaptations pédagogiques nécessaires pour cet élève en cours de français au collège.\n${ctx}\nOrganise les adaptations par catégorie : support de cours, consignes, évaluation, organisation spatiale, outils compensatoires. Sois précis et concret.`,
+  exercices: ctx=>`Crée une série d'exercices différenciés pour cet élève en cours de français collège NC.\n${ctx}\nPropose 3 niveaux : un exercice d'accroche accessible, un exercice de base, un exercice d'approfondissement. Adapte la formulation des consignes au profil.`,
+  evaluation: ctx=>`Génère une évaluation adaptée au profil de cet élève pour un cours de français au collège NC.\n${ctx}\nInclure : barème adapté, temps recommandé, aménagements de passation, questions reformulées, critères de réussite explicites.`,
+  carte_mentale: ctx=>`Crée une carte mentale simplifiée adaptée au profil de cet élève pour une notion de cours de français.\n${ctx}\nFormat texte indenté, formulations courtes et visuelles, organisation claire, vocabulaire accessible au niveau de l'élève.`,
+  conseil: ctx=>`Rédige une appréciation de conseil de classe pour cet élève, professionnelle et bienveillante.\n${ctx}\nAppréciation courte (3-4 lignes), positive, mentionnant les efforts, les axes de progrès et une phrase d'encouragement adaptée au profil.`,
+  bilan_periode: ctx=>`Génère un bilan de période complet pour cet élève en lettres collège NC.\n${ctx}\nSections : acquis de la période, difficultés persistantes, objectifs pour la période suivante, conseil aux parents, recommandations d'accompagnement.`
+};
+
+async function genPourEleve(type){
+  const ctx=getStuContext();if(!ctx)return;
+  const {e,desc}=ctx;
+  const prompt=genPrompts[type]?genPrompts[type](desc):`Aide pédagogique pour : ${desc}`;
+  const titres={fiche_seance:'✨ Fiche de séance adaptée',adaptations:'🎯 Adaptations nécessaires',exercices:'✏ Exercices différenciés',evaluation:'📊 Évaluation adaptée',carte_mentale:'🗺 Carte mentale simplifiée',conseil:'🎓 Appréciation conseil de classe',bilan_periode:'📋 Bilan de période'};
+  const zone=document.getElementById('fiche-ia-zone'),titre=document.getElementById('fiche-ia-titre'),txt=document.getElementById('fiche-ia-txt');
+  zone.style.display='block';
+  titre.textContent=titres[type]||'✨ Génération';
+  txt.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span><span style="margin-left:6px;font-size:12px;color:var(--text-m)">Génération en cours...</span>';
+  zone.scrollIntoView({behavior:'smooth',block:'nearest'});
+  await callAI(SYSTEM_BASE,prompt,
+    t=>{txt.innerHTML=formatAI(t);lastFicheIAText=t;},
+    ()=>{},
+    ()=>{txt.innerHTML='<span style="color:var(--coral);font-size:12px">Erreur de connexion IA</span>';}
+  );
+}
+
+function copyFicheIA(){if(lastFicheIAText){navigator.clipboard.writeText(lastFicheIAText);showToast('Copié !');}}
+function saveFicheIA(){
+  if(!lastFicheIAText)return;
+  const ctx=getStuContext();
+  const nom=ctx?ctx.e.prenom+' '+ctx.e.nom:'Élève';
+  resources.unshift({id:bibNextId++,name:'Fiche IA — '+nom+' — '+new Date().toLocaleDateString('fr-FR'),type:'word',size:'Généré',date:'À l\'instant',tags:['IA','Suivi'],e:'✨'});
+  renderBib();showToast('Sauvegardé dans la bibliothèque');
+}
+
+function chatSurEleve(){
+  const ctx=getStuContext();if(!ctx)return;
+  const {e,c}=ctx;
+  quickChat('moi2',`J'ai besoin de conseils pour accompagner ${e.prenom} ${e.nom}, élève de ${c.nom}. Profil : ${[...e.profils,e.autreBesoin].filter(Boolean).join(', ')||'standard'}. Niveau : ${e.niveauSco||'non renseigné'}. Points forts : ${e.pointsForts||'non renseignés'}. Vigilance : ${e.vigilance||'aucune'}. Qu'est-ce que tu me conseilles ?`);
+  go('moi2',document.querySelector('[onclick*=moi2]'));
+}
+
+async function genAnalyseClasse(){
+  const c=classes.find(x=>x.id===currentClassId);if(!c)return;
+  const panel=document.getElementById('suivi-classe-ia'),txt=document.getElementById('suivi-classe-ia-txt');
+  panel.style.display='block';txt.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';
+  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const besoins=c.eleves.filter(e=>e.profils.length>0||e.autreBesoin);
+  const niveaux=c.eleves.reduce((acc,e)=>{acc[e.niveauSco||'Non renseigné']=(acc[e.niveauSco||'Non renseigné']||0)+1;return acc;},{});
+  const prompt=`Analyse pédagogique de la classe ${c.nom} (${c.niveau}, ${c.matiere}) pour un professeur de lettres en Nouvelle-Calédonie.\n\nEffectif : ${c.eleves.length} élèves.\nDescription : ${c.desc||'non renseignée'}.\nRépartition des niveaux : ${Object.entries(niveaux).map(([k,v])=>`${v} ${k}`).join(', ')}.\nÉlèves à besoins spécifiques (${besoins.length}) : ${besoins.map(e=>`${e.prenom} ${e.nom} (${[...e.profils,e.autreBesoin].filter(Boolean).join(', ')})`).join(' | ')||'aucun'}.\n\nFournis : 1. Analyse du profil global de la classe. 2. Stratégies de différenciation recommandées. 3. Organisation spatiale conseillée. 4. 5 activités adaptées à ce profil de groupe. 5. Points de vigilance prioritaires.`;
+  await callAI(SYSTEM_BASE,prompt,
+    t=>{txt.innerHTML=formatAI(t);},
+    ()=>{},
+    ()=>{txt.innerHTML='<span style="color:var(--coral)">Erreur IA</span>';}
+  );
+}
+
+// init
+renderClasses();
+
+// PRATIQUE
+let isRecording=false;
+function toggleRecording(){
+  const btn=document.getElementById('rec-btn'),icon=document.getElementById('rec-icon'),label=document.getElementById('rec-label');
+  isRecording=!isRecording;
+  btn.classList.toggle('recording',isRecording);
+  icon.textContent=isRecording?'⏹':'🎙';
+  label.textContent=isRecording?'Arrêter l\'enregistrement':'Enregistrement oral';
+  if(!isRecording){showToast('Enregistrement terminé — transcription simulée ajoutée');document.getElementById('pratique-text').value+='\n[Transcription orale — '+new Date().toLocaleTimeString('fr-FR')+'] ';}
+}
+
+async function savePratique(){
+  const txt=document.getElementById('pratique-text').value;
+  if(!txt){showToast('Rien à sauvegarder');return;}
+  showToast('Retour réflexif sauvegardé !');
+  document.getElementById('pratique-bilan').style.display='block';
+}
+
+async function loadRetour(week){
+  openModal('bilan-modal');
+  document.getElementById('bilan-modal-t').textContent='Retour — '+week;
+  document.getElementById('bilan-modal-body').innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';
+  await callAI(SYSTEM_BASE,'Une professeure certifiée de Lettres a noté des difficultés de gestion de classe en 5ème B la semaine du 11 mars. Fais une analyse réflexive courte de 3-4 paragraphes en lien avec les compétences C4 et C6 du référentiel métier, avec des pistes concrètes.',
+    t=>{document.getElementById('bilan-modal-body').innerHTML=formatAI(t);},
+    ()=>{document.getElementById('bilan-modal-body').innerHTML='Erreur IA';}
+  );
+}
+
+async function loadBilanFev(){
+  openModal('bilan-modal');
+  document.getElementById('bilan-modal-t').textContent='Bilan mensuel — Février 2026';
+  document.getElementById('bilan-modal-body').innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';
+  await callAI(SYSTEM_BASE,'Génère un bilan mensuel de développement professionnel pour une professeure certifiée de Lettres en Nouvelle-Calédonie. Points forts : maîtrise disciplinaire (C3 = 91%), éthique (C1 = 85%). Points à travailler : TIC (C7 = 60%). Propose un plan d\'action pour mars.',
+    t=>{document.getElementById('bilan-modal-body').innerHTML=formatAI(t);},
+    ()=>{document.getElementById('bilan-modal-body').innerHTML='Erreur IA';}
+  );
+}
+
+// CONSEIL
+async function genConseil(){
+  const panel=document.getElementById('conseil-ia-resp'),txt=document.getElementById('conseil-ia-txt');
+  panel.style.display='block';txt.innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';
+  await callAI(SYSTEM_BASE,'Génère une synthèse de conseil de classe pour 5ème B, T1 2026. Classe hétérogène. Résultats : moyenne générale 12/20. Points positifs : bonne ambiance, participation. Points de vigilance : Lucas Moreau (DYS, 8.5/20), Chloé Martin (TDAH, 10/20). Rédige une synthèse professorale formelle en 3 paragraphes.',
+    t=>{txt.innerHTML=formatAI(t);},
+    ()=>{txt.innerHTML='<span style="color:var(--coral)">Erreur</span>';}
+  );
+}
+
+function addConseilEleve(){
+  const nom=document.getElementById('cs-nom').value,moy=document.getElementById('cs-moy').value,comp=document.getElementById('cs-comp').value,profil=document.getElementById('cs-profil').value,obs=document.getElementById('cs-obs').value;
+  if(!nom){showToast('Entrez un nom');return;}
+  const tbody=document.getElementById('conseil-tbody');
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><span style="font-weight:500">${nom}</span></td><td>${moy||'—'}/20</td><td><span class="tag t-gray">${comp||'—'}</span></td><td><span class="tag t-gray">${profil||'Standard'}</span></td><td style="font-size:11px;color:var(--text-m);max-width:200px">${obs||'—'}</td><td><span class="tag t-gray">À définir</span></td>`;
+  tbody.appendChild(tr);
+  ['cs-nom','cs-moy','cs-comp','cs-profil','cs-obs'].forEach(id=>document.getElementById(id).value='');
+  showToast(`${nom} ajouté(e) au tableau`);
+}
+
+// CALENDRIER
+function addEvent(){
+  const title=document.getElementById('ev-title').value,type=document.getElementById('ev-type').value;
+  if(!title){showToast('Entrez un titre');return;}
+  const colors={Cours:'coral',Conseil:'purple',Réunion:'amber',Brevet:'blue','Vacances NC':'teal'};
+  const c=colors[type]||'gray';
+  const sem=document.getElementById('semainier');
+  const row=document.createElement('div');row.className='sem-row';row.style.background=`var(--${c}-p)`;
+  row.innerHTML=`<div class="sem-day" style="color:var(--${c})">+</div><div style="flex:1;font-size:12px;color:var(--text)">${title}</div><span class="tag t-${c}">${type}</span>`;
+  sem.appendChild(row);closeModal('ev-modal');showToast(`"${title}" ajouté`);
+  document.getElementById('ev-title').value='';
+}
+
+// MODAL & TOAST
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+let toastTm;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),3200);}
+
+// ── TODO DASHBOARD ───────────────────────────────
+let todos = [];
+function addTodoDash(){
+  const inp=document.getElementById('todo-new-input');
+  const txt=inp.value.trim();if(!txt)return;
+  todos.push({txt,done:false,id:Date.now()});
+  inp.value='';renderTodos();
+}
+function renderTodos(){updateDashboard();
+  const list=document.getElementById('todo-list-dash'),empty=document.getElementById('todo-empty-dash');
+  if(!todos.length){list.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  list.innerHTML=todos.map(t=>`
+    <div class="todo-item">
+      <div class="todo-cb${t.done?' done':''}" onclick="toggleTodoDash(${t.id})">${t.done?'✓':''}</div>
+      <div style="flex:1"><div class="todo-txt${t.done?' done':''}">${t.txt}</div></div>
+      <button onclick="delTodo(${t.id})" style="border:none;background:none;color:var(--text-m);cursor:pointer;font-size:14px;padding:0 4px">×</button>
+    </div>`).join('');
+  document.getElementById('dash-seances').textContent=todos.filter(t=>!t.done).length;
+}
+function toggleTodoDash(id){const t=todos.find(x=>x.id===id);if(t)t.done=!t.done;renderTodos();}
+function delTodo(id){todos=todos.filter(x=>x.id!==id);renderTodos();}
+
+// ── COMPÉTENCES INTERACTIVES ─────────────────────
+const compIds=['c1','c3','c4','c6','c7','c10'];
+function updateComp(id,val){
+  document.getElementById(id+'-fill').style.width=val+'%';
+  document.getElementById(id+'-fill').style.background=val<50?'var(--amber)':'var(--purple)';
+  document.getElementById(id+'-score').textContent=val+'%'+(val<50?' — à développer':'');
+  document.getElementById(id+'-score').style.color=val<50?'var(--amber)':'var(--text-m)';
+  const vals=compIds.map(c=>parseInt(document.querySelector(`[oninput*="${c}"]`)?.value||0));
+  const nonZero=vals.filter(v=>v>0);
+  if(nonZero.length){
+    const avg=Math.round(nonZero.reduce((a,b)=>a+b,0)/nonZero.length);
+    document.getElementById('comp-global').textContent=avg+'%';
+    document.getElementById('comp-global-fill').style.width=avg+'%';
+    document.getElementById('dash-ressources').textContent=resources.length;
+  }
+}
+
+// ── PRATIQUE HISTORIQUE ──────────────────────────
+let pratiqueHistory=[];
+async function savePratique(){
+  const txt=document.getElementById('pratique-text').value.trim();
+  if(!txt){showToast('Rien à sauvegarder');return;}
+  const date=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  pratiqueHistory.unshift({txt,date,id:Date.now()});
+  document.getElementById('pratique-text').value='';
+  renderPratiqueHistory();
+  document.getElementById('pratique-bilan').style.display='block';
+  showToast('Retour réflexif sauvegardé !');
+}
+function renderPratiqueHistory(){
+  const el=document.getElementById('pratique-history');
+  if(!pratiqueHistory.length){el.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-m);font-size:12px"><div style="font-size:22px;margin-bottom:5px">📖</div>Vos retours réflexifs apparaîtront ici</div>';return;}
+  el.innerHTML=pratiqueHistory.map(p=>`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);gap:8px">
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:500;color:var(--text);margin-bottom:3px">${p.date}</div>
+        <div style="font-size:11px;color:var(--text-m);line-height:1.4">${p.txt.substring(0,120)}${p.txt.length>120?'...':''}</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <button class="btn" style="font-size:11px;padding:3px 8px" onclick="analyseRetour(${p.id})">✨ Analyser</button>
+        <button class="btn" style="font-size:11px;padding:3px 8px;color:var(--coral)" onclick="delRetour(${p.id})">🗑</button>
+      </div>
+    </div>`).join('');
+}
+function delRetour(id){pratiqueHistory=pratiqueHistory.filter(p=>p.id!==id);renderPratiqueHistory();}
+async function analyseRetour(id){
+  const p=pratiqueHistory.find(x=>x.id===id);if(!p)return;
+  openModal('bilan-modal');
+  document.getElementById('bilan-modal-t').textContent='Analyse — '+p.date;
+  document.getElementById('bilan-modal-body').innerHTML='<span class="typing-dots"><span></span><span></span><span></span></span>';
+  await callAI(SYSTEM_BASE,`Analyse ce retour réflexif d'une professeure de français au collège en Nouvelle-Calédonie :\n\n"${p.txt}"\n\nFais une analyse en lien avec les compétences du référentiel métier (C1, C3, C4, C6, C7, C10). Identifie les points forts, les axes de progrès, et propose 3 pistes concrètes d'amélioration.`,
+    t=>{document.getElementById('bilan-modal-body').innerHTML=formatAI(t);},
+    ()=>{},
+    ()=>{document.getElementById('bilan-modal-body').innerHTML='Erreur IA';}
+  );
+}
+
+// ── CONSEIL DE CLASSE ─────────────────────────────
+function setConseilTitre(){
+  const cls=document.getElementById('conseil-classe-input').value.trim();
+  const per=document.getElementById('conseil-periode-input').value.trim();
+  if(cls)document.getElementById('conseil-titre').textContent='Conseil de classe'+(cls?' — '+cls:'')+(per?' · '+per:'');
+  if(per)document.getElementById('conseil-sous-titre').textContent=per;
+}
+
+// ── SEQUENCES HISTORY ─────────────────────────────
+let seqHistory=[];
+function addSeqHistory(label,content){
+  seqHistory.unshift({label,content,date:new Date().toLocaleDateString('fr-FR'),id:Date.now()});
+  const el=document.getElementById('seq-history');
+  el.innerHTML=seqHistory.map(s=>`
+    <div style="border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-size:12px;font-weight:500;color:var(--text)">${s.label}</div>
+        <div style="font-size:11px;color:var(--text-m)">${s.date}</div>
+      </div>
+      <button class="btn btn-p" style="font-size:11px;padding:3px 9px" onclick="showToast('Séquence copiée')">📋 Copier</button>
+    </div>`).join('');
+}
+
+// ── FICHES HISTORY ────────────────────────────────
+let fichesHistory=[];
+function addFicheHistory(label,type){
+  fichesHistory.unshift({label,type,date:new Date().toLocaleDateString('fr-FR'),id:Date.now()});
+  const el=document.getElementById('fiches-history');
+  if(!el)return;
+  el.innerHTML=fichesHistory.map(f=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+      <div><div style="font-size:12px;font-weight:500;color:var(--text)">${f.label}</div><div style="font-size:11px;color:var(--text-m)">${f.date}</div></div>
+      <div style="display:flex;gap:5px"><span class="tag t-purple">${f.type}</span><button class="btn" style="font-size:11px;padding:3px 8px" onclick="showToast('Copié')">📋</button></div>
+    </div>`).join('');
+}
+
+// ── DASHBOARD COUNTER ─────────────────────────────
+function updateDashboard(){
+  // Classes & élèves
+  const nbClasses = classes.length;
+  const nbEleves = classes.reduce((s,c)=>s+c.eleves.length, 0);
+  const elClasses = document.getElementById('dash-classes');
+  const elElevesSub = document.getElementById('dash-eleves-sub');
+  if(elClasses) elClasses.textContent = nbClasses;
+  if(elElevesSub) elElevesSub.textContent = nbEleves === 0 ? 'Aucun élève' : nbEleves + ' élève' + (nbEleves>1?'s':'');
+
+  // Ressources bibliothèque
+  const elRes = document.getElementById('dash-ressources');
+  const elResSub = document.getElementById('dash-ressources-sub');
+  if(elRes) elRes.textContent = resources.length;
+  if(elResSub) elResSub.textContent = resources.length === 0 ? 'Bibliothèque vide' : 'doc' + (resources.length>1?'s':'') + ' disponible' + (resources.length>1?'s':'');
+
+  // Tâches
+  const elTaches = document.getElementById('dash-seances');
+  if(elTaches) elTaches.textContent = todos.filter(t=>!t.done).length;
+}
+
+// INIT — tout vide
+renderBib();
+renderClasses();
+renderTodos();
+updateKBIndicator();
+updateApiKeyIndicator();
+updateDashboard();
+
+</script>
+</body>
+</html>
